@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - v1.1.0
+      - 'v1.1.0-*'
 
 permissions:
   contents: write
@@ -35,8 +36,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ASSET: cosechador-de-heroes-1.1.0-windows.zip
+          RELEASE_TAG: v1.1.0
         run: |
-          gh release create "$GITHUB_REF_NAME" "$ASSET" \
+          gh release create "$RELEASE_TAG" "$ASSET" \
             --repo "$GITHUB_REPOSITORY" \
             --title "Cosechador de Héroes 1.1.0 para Windows" \
             --notes $'Versión 1.1.0 de Cosechador de Héroes para Windows.\n\nEl ZIP incluye el ejecutable, los datos del juego, bibliotecas necesarias y archivos de idioma.'
