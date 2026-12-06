@@ -47,6 +47,7 @@
             <a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.0.3/cosechador-de-heroes-1.0.3-windows.zip">Descargar Cosechador de Héroes 1.0.3 para Windows</a>
           </li>
         </ul>
+        <p id="contador-descargas" hidden>Descargado <strong id="contador-numero"></strong> veces en total.</p>
         <h3>Verificación</h3>
         <div class="tabla-datos">
           <table>
@@ -58,5 +59,24 @@
       </section>
     </main>
   </div>
+  <script>
+  (function () {
+    var el = document.getElementById('contador-descargas');
+    var num = document.getElementById('contador-numero');
+    fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
+      .then(function (r) { if (!r.ok) throw new Error('API'); return r.json(); })
+      .then(function (releases) {
+        var total = 0;
+        releases.forEach(function (rel) {
+          (rel.assets || []).forEach(function (a) {
+            if (/cosechador/i.test(a.name)) total += a.download_count || 0;
+          });
+        });
+        num.textContent = total.toLocaleString('es-MX');
+        el.hidden = false;
+      })
+      .catch(function () { /* Sin contador, la página sigue igual. */ });
+  })();
+  </script>
 </body>
 </html>
