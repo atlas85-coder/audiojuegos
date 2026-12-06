@@ -1,0 +1,43 @@
+name: Publicar Cosechador de Héroes 1.1.0
+
+on:
+  push:
+    tags:
+      - v1.1.0
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Descargar y verificar ZIP
+        env:
+          DRIVE_URL: https://drive.google.com/uc?id=1dcluVl--qORXjDVRge5PM6t8ijWIDhZp
+          ASSET: cosechador-de-heroes-1.1.0-windows.zip
+          SHA256: b9583dab1cba438dced98f98f1cc08cc1098366f31b9d030821690234374672b
+          SIZE: '40433117'
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check gdown
+          gdown "$DRIVE_URL" --output "$ASSET"
+          test "$(stat -c '%s' "$ASSET")" = "$SIZE"
+          echo "$SHA256  $ASSET" | sha256sum --check --strict
+          python -c 'from zipfile import ZipFile; import sys; z=ZipFile(sys.argv[1]); bad=z.testzip(); print("ZIP CRC correcto" if bad is None else f"ZIP dañado: {bad}"); sys.exit(bad is not None)' "$ASSET"
+
+      - name: Crear release de GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: cosechador-de-heroes-1.1.0-windows.zip
+          RELEASE_TAG: v1.1.0
+        run: |
+          gh release create "$RELEASE_TAG" "$ASSET" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Cosechador de Héroes 1.1.0 para Windows" \
+            --notes $'Versión 1.1.0 de Cosechador de Héroes para Windows.\n\nEl ZIP incluye el ejecutable, los datos del juego, bibliotecas necesarias y archivos de idioma.'
