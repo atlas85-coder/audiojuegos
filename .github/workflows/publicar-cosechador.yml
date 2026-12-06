@@ -19,14 +19,14 @@ jobs:
 
       - name: Descargar y verificar ZIP
         env:
-          DRIVE_URL: https://drive.google.com/file/d/1dcluVl--qORXjDVRge5PM6t8ijWIDhZp/view?usp=sharing
+          DRIVE_URL: https://drive.google.com/uc?id=1dcluVl--qORXjDVRge5PM6t8ijWIDhZp
           ASSET: cosechador-de-heroes-1.1.0-windows.zip
           SHA256: b9583dab1cba438dced98f98f1cc08cc1098366f31b9d030821690234374672b
           SIZE: '40433117'
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check gdown
-          gdown --fuzzy "$DRIVE_URL" --output "$ASSET"
+          gdown "$DRIVE_URL" --output "$ASSET"
           test "$(stat -c '%s' "$ASSET")" = "$SIZE"
           echo "$SHA256  $ASSET" | sha256sum --check --strict
           python -c 'from zipfile import ZipFile; import sys; z=ZipFile(sys.argv[1]); bad=z.testzip(); print("ZIP CRC correcto" if bad is None else f"ZIP dañado: {bad}"); sys.exit(bad is not None)' "$ASSET"
