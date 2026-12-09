@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <script>
+  (function () {
+    var path = window.location.pathname;
+    if (/\/(?:es|en|pt|fr)(?:\/cosechador)?$/.test(path)) {
+      window.location.replace(path + '/' + window.location.search + window.location.hash);
+    }
+  })();
+  </script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
   <title>Audiojogos · Atlas Software</title><meta name="description" content="Conheça COSECHADOR DE HÉROES, um jogo de gerenciamento de masmorras para Windows da Atlas Software.">
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/estilo.css">
@@ -8,9 +16,9 @@
 <body><div class="pagina">
   <header class="cabecera">
     <div class="marca"><img src="../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
-    <div class="selector-idioma"><label for="idioma">Idioma</label><select id="idioma" class="cambiar-idioma" aria-label="Idioma"><option value="../es/">Español</option><option value="../en/">English</option><option value="../pt/" selected>Português</option><option value="../fr/">Français</option></select></div>
+    <div class="selector-idioma"><label for="idioma">Idioma</label><select id="idioma" class="cambiar-idioma" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="pt" selected>Português</option><option value="fr">Français</option></select></div>
   </header>
   <main><h1>Audiojogos</h1><p class="entrada">Um audiojogo é um jogo que você pode jogar sem olhar para a tela. Escute sons como passos, vozes e avisos para saber o que está acontecendo. Depois, use os controles para se mover, tomar decisões e avançar.</p><p>Explore os jogos e confira onde estão disponíveis:</p>
     <ul class="juegos"><li><a href="cosechador/">COSECHADOR DE HÉROES <span class="juego-info">Gerenciamento de masmorras · Disponível para Windows</span></a></li></ul>
   </main>
-</div><script src="../assets/idioma.js" defer></script></body></html>
+</div><script src="../assets/idioma.js?v=2" defer></script></body></html>
