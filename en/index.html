@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+  (function () {
+    var path = window.location.pathname;
+    if (/\/(?:es|en|pt|fr)(?:\/cosechador)?$/.test(path)) {
+      window.location.replace(path + '/' + window.location.search + window.location.hash);
+    }
+  })();
+  </script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
   <title>Audio Games · Atlas Software</title><meta name="description" content="Meet HERO HARVESTER, a dungeon-management game for Windows by Atlas Software.">
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/estilo.css">
@@ -8,9 +16,9 @@
 <body><div class="pagina">
   <header class="cabecera">
     <div class="marca"><img src="../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
-    <div class="selector-idioma"><label for="idioma">Language</label><select id="idioma" class="cambiar-idioma" aria-label="Language"><option value="../es/">Español</option><option value="../en/" selected>English</option><option value="../pt/">Português</option><option value="../fr/">Français</option></select></div>
+    <div class="selector-idioma"><label for="idioma">Language</label><select id="idioma" class="cambiar-idioma" aria-label="Language"><option value="es">Español</option><option value="en" selected>English</option><option value="pt">Português</option><option value="fr">Français</option></select></div>
   </header>
   <main><h1>Audio Games</h1><p class="entrada">An audio game is a game you can play without looking at the screen. You listen for sounds like footsteps, voices, and alerts to understand what is happening, then use the controls to move, make choices, and progress.</p><p>Explore the games and check their availability:</p>
     <ul class="juegos"><li><a href="cosechador/">COSECHADOR DE HÉROES <span class="juego-info">Dungeon management · Available for Windows</span></a></li></ul>
   </main>
-</div><script src="../assets/idioma.js" defer></script></body></html>
+</div><script src="../assets/idioma.js?v=2" defer></script></body></html>

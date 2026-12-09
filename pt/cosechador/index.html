@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <script>
+  (function () {
+    var path = window.location.pathname;
+    if (/\/(?:es|en|pt|fr)(?:\/cosechador)?$/.test(path)) {
+      window.location.replace(path + '/' + window.location.search + window.location.hash);
+    }
+  })();
+  </script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
   <title>COSECHADOR DE HÉROES · Cosechador de Héroes para Windows · Atlas Software</title><meta name="description" content="Gerencie uma masmorra: atraia heróis com monstros e tesouros e acione armadilhas quando estiverem cheios de saque.">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/estilo.css">
@@ -8,7 +16,7 @@
 <body><a class="saltar" href="#contenido">Pular para o conteúdo</a><div class="pagina">
   <header class="cabecera marca-juego">
     <div class="marca"><img src="../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
-    <div class="selector-idioma"><label for="idioma">Idioma</label><select id="idioma" class="cambiar-idioma" aria-label="Idioma"><option value="../../es/cosechador/">Español</option><option value="../../en/cosechador/">English</option><option value="../../pt/cosechador/" selected>Português</option><option value="../../fr/cosechador/">Français</option></select></div>
+    <div class="selector-idioma"><label for="idioma">Idioma</label><select id="idioma" class="cambiar-idioma" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="pt" selected>Português</option><option value="fr">Français</option></select></div>
   </header>
   <nav class="volver" aria-label="Idioma"><a href="../">Voltar para Audiojogos</a></nav>
   <main id="contenido"><p class="etiqueta">Em português · Windows</p><h1>COSECHADOR DE HÉROES</h1><p class="entrada">Gerencie uma masmorra: atraia heróis com monstros e tesouros e acione armadilhas quando estiverem cheios de saque.</p>
@@ -21,7 +29,7 @@
       <h3>Verificação</h3><div class="tabla-datos"><table><caption>Confira se o arquivo foi baixado por completo</caption><tr><th>Arquivo</th><th>Tamanho</th><th>SHA-256</th></tr><tr><td>cosechador-de-heroes-1.1.0-windows.zip</td><td>40,433,117 bytes (38.6 MB)</td><td class="hash">b9583dab1cba438dced98f98f1cc08cc1098366f31b9d030821690234374672b</td></tr></table></div>
     </section>
   </main>
-</div><script src="../../assets/idioma.js" defer></script><script>
+</div><script src="../../assets/idioma.js?v=2" defer></script><script>
 (function () {
   var el = document.getElementById('contador-descargas'); var num = document.getElementById('contador-numero');
   fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
