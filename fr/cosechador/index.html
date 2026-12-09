@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>COSECHADOR DE HÉROES · Cosechador de Héroes pour Windows · Atlas Software</title><meta name="description" content="Gérez un donjon : attirez les héros avec des monstres et des trésors, puis déclenchez vos pièges quand ils seront chargés de butin.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body><a class="saltar" href="#contenido">Aller au contenu</a><div class="pagina">
+  <header class="cabecera marca-juego">
+    <div class="marca"><img src="../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
+    <div class="selector-idioma"><label for="idioma">Langue</label><select id="idioma" class="cambiar-idioma" aria-label="Langue"><option value="../../es/cosechador/">Español</option><option value="../../en/cosechador/">English</option><option value="../../pt/cosechador/">Português</option><option value="../../fr/cosechador/" selected>Français</option></select></div>
+  </header>
+  <nav class="volver" aria-label="Langue"><a href="../">Retour aux audiojeux</a></nav>
+  <main id="contenido"><p class="etiqueta">En français · Windows</p><h1>COSECHADOR DE HÉROES</h1><p class="entrada">Gérez un donjon : attirez les héros avec des monstres et des trésors, puis déclenchez vos pièges quand ils seront chargés de butin.</p>
+    <section aria-labelledby="como-jugar"><h2 id="como-jugar">Comment jouer ?</h2><p>Vous gérez un donjon. Les héros y entrent en se croyant les vedettes d’une aventure. Votre travail se déroule en deux étapes :</p>
+      <ul class="senales"><li><strong>Préparation</strong><span>Placez des monstres faibles et des coffres au trésor. Laissez les héros monter en niveau et récupérer de l’équipement.</span></li><li><strong>La récolte</strong><span>Quand ils seront confiants et chargés de butin, déclenchez vos pièges : gaz toxique, sol électrifié, plafond qui s’effondre ou piège parfait.</span></li><li><strong>Marché noir</strong><span>Vendez l’équipement dérobé et achetez des améliorations et des compétences de gestionnaire.</span></li><li><strong>Méfiance et réputation</strong><span>Si vous êtes trop évident, les héros s’enfuiront et préviendront les autres. Si votre réputation tombe à zéro, vous serez renvoyé.</span></li></ul>
+    </section>
+    <section aria-labelledby="descargar"><h2 id="descargar">Téléchargement</h2><p>Version 1.1.0, disponible pour Windows.</p>
+      <ul class="descargas"><li class="descarga"><h3>Cosechador de Héroes pour Windows</h3><p>Version 1.1.0. Fichier ZIP, 38,6 Mo.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.1.0/cosechador-de-heroes-1.1.0-windows.zip">Télécharger Cosechador de Héroes 1.1.0 pour Windows</a></li></ul>
+      <p id="contador-descargas" hidden>Téléchargé <strong id="contador-numero"></strong> fois au total.</p>
+      <h3>Vérification</h3><div class="tabla-datos"><table><caption>Vérifiez que le téléchargement est complet</caption><tr><th>Fichier</th><th>Taille</th><th>SHA-256</th></tr><tr><td>cosechador-de-heroes-1.1.0-windows.zip</td><td>40,433,117 bytes (38.6 MB)</td><td class="hash">b9583dab1cba438dced98f98f1cc08cc1098366f31b9d030821690234374672b</td></tr></table></div>
+    </section>
+  </main>
+</div><script src="../../assets/idioma.js" defer></script><script>
+(function () {
+  var el = document.getElementById('contador-descargas'); var num = document.getElementById('contador-numero');
+  fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
+    .then(function (r) { if (!r.ok) throw new Error('API'); return r.json(); })
+    .then(function (releases) { var total = 0; releases.forEach(function (rel) { (rel.assets || []).forEach(function (a) { if (/cosechador/i.test(a.name)) total += a.download_count || 0; }); }); num.textContent = new Intl.NumberFormat('fr').format(total); el.hidden = false; })
+    .catch(function () {});
+})();
+</script></body></html>

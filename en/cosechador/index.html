@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>HERO HARVESTER · Hero Harvester for Windows · Atlas Software</title><meta name="description" content="Manage a dungeon: lure heroes in with monsters and treasure, then spring traps when they are loaded with loot.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body><a class="saltar" href="#contenido">Skip to content</a><div class="pagina">
+  <header class="cabecera marca-juego">
+    <div class="marca"><img src="../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
+    <div class="selector-idioma"><label for="idioma">Language</label><select id="idioma" class="cambiar-idioma" aria-label="Language"><option value="../../es/cosechador/">Español</option><option value="../../en/cosechador/" selected>English</option><option value="../../pt/cosechador/">Português</option><option value="../../fr/cosechador/">Français</option></select></div>
+  </header>
+  <nav class="volver" aria-label="Language"><a href="../">Back to Audio Games</a></nav>
+  <main id="contenido"><p class="etiqueta">In English · Windows</p><h1>HERO HARVESTER</h1><p class="entrada">Manage a dungeon: lure heroes in with monsters and treasure, then spring traps when they are loaded with loot.</p>
+    <section aria-labelledby="como-jugar"><h2 id="como-jugar">How do you play?</h2><p>You are the manager of a dungeon. Heroes enter thinking they are the stars of an adventure. Your job has two stages:</p>
+      <ul class="senales"><li><strong>Set them up</strong><span>Place weak monsters and treasure chests. Let heroes gain levels and collect gear.</span></li><li><strong>Harvest</strong><span>When they are confident and carrying plenty of loot, trigger your traps: poison gas, an electrified floor, a collapsing ceiling, or the perfect trap.</span></li><li><strong>Black market</strong><span>Sell the stolen gear and buy upgrades and manager skills.</span></li><li><strong>Suspicion and reputation</strong><span>Be too obvious and heroes may flee and warn others. Let your reputation hit zero and you will be fired.</span></li></ul>
+    </section>
+    <section aria-labelledby="descargar"><h2 id="descargar">Download</h2><p>Version 1.1.0, available for Windows.</p>
+      <ul class="descargas"><li class="descarga"><h3>Hero Harvester for Windows</h3><p>Version 1.1.0. ZIP file, 38.6 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.1.0/cosechador-de-heroes-1.1.0-windows.zip">Download Hero Harvester 1.1.0 for Windows</a></li></ul>
+      <p id="contador-descargas" hidden>Downloaded <strong id="contador-numero"></strong> times in total.</p>
+      <h3>Verification</h3><div class="tabla-datos"><table><caption>Check that your download completed correctly</caption><tr><th>File</th><th>Size</th><th>SHA-256</th></tr><tr><td>cosechador-de-heroes-1.1.0-windows.zip</td><td>40,433,117 bytes (38.6 MB)</td><td class="hash">b9583dab1cba438dced98f98f1cc08cc1098366f31b9d030821690234374672b</td></tr></table></div>
+    </section>
+  </main>
+</div><script src="../../assets/idioma.js" defer></script><script>
+(function () {
+  var el = document.getElementById('contador-descargas'); var num = document.getElementById('contador-numero');
+  fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
+    .then(function (r) { if (!r.ok) throw new Error('API'); return r.json(); })
+    .then(function (releases) { var total = 0; releases.forEach(function (rel) { (rel.assets || []).forEach(function (a) { if (/cosechador/i.test(a.name)) total += a.download_count || 0; }); }); num.textContent = new Intl.NumberFormat('en').format(total); el.hidden = false; })
+    .catch(function () {});
+})();
+</script></body></html>

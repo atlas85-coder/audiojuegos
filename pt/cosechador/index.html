@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>COSECHADOR DE HÉROES · Cosechador de Héroes para Windows · Atlas Software</title><meta name="description" content="Gerencie uma masmorra: atraia heróis com monstros e tesouros e acione armadilhas quando estiverem cheios de saque.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body><a class="saltar" href="#contenido">Pular para o conteúdo</a><div class="pagina">
+  <header class="cabecera marca-juego">
+    <div class="marca"><img src="../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
+    <div class="selector-idioma"><label for="idioma">Idioma</label><select id="idioma" class="cambiar-idioma" aria-label="Idioma"><option value="../../es/cosechador/">Español</option><option value="../../en/cosechador/">English</option><option value="../../pt/cosechador/" selected>Português</option><option value="../../fr/cosechador/">Français</option></select></div>
+  </header>
+  <nav class="volver" aria-label="Idioma"><a href="../">Voltar para Audiojogos</a></nav>
+  <main id="contenido"><p class="etiqueta">Em português · Windows</p><h1>COSECHADOR DE HÉROES</h1><p class="entrada">Gerencie uma masmorra: atraia heróis com monstros e tesouros e acione armadilhas quando estiverem cheios de saque.</p>
+    <section aria-labelledby="como-jugar"><h2 id="como-jugar">Como se joga?</h2><p>Você administra uma masmorra. Os heróis entram achando que são os protagonistas de uma aventura. Seu trabalho tem duas etapas:</p>
+      <ul class="senales"><li><strong>Preparação</strong><span>Coloque monstros fracos e baús de tesouro. Deixe os heróis subirem de nível e acumularem equipamentos.</span></li><li><strong>Colheita</strong><span>Quando estiverem confiantes e carregados de tesouros, acione suas armadilhas: gás venenoso, piso eletrificado, desabamento do teto ou a armadilha perfeita.</span></li><li><strong>Mercado negro</strong><span>Venda os equipamentos roubados e compre melhorias e habilidades de administrador.</span></li><li><strong>Suspeita e reputação</strong><span>Seja óbvio demais e os heróis podem fugir e avisar os outros. Se sua reputação chegar a zero, você será demitido.</span></li></ul>
+    </section>
+    <section aria-labelledby="descargar"><h2 id="descargar">Baixar</h2><p>Versão 1.1.0, disponível para Windows.</p>
+      <ul class="descargas"><li class="descarga"><h3>Cosechador de Héroes para Windows</h3><p>Versão 1.1.0. Arquivo ZIP, 38,6 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.1.0/cosechador-de-heroes-1.1.0-windows.zip">Baixar Cosechador de Héroes 1.1.0 para Windows</a></li></ul>
+      <p id="contador-descargas" hidden>Baixado <strong id="contador-numero"></strong> vezes no total.</p>
+      <h3>Verificação</h3><div class="tabla-datos"><table><caption>Confira se o arquivo foi baixado por completo</caption><tr><th>Arquivo</th><th>Tamanho</th><th>SHA-256</th></tr><tr><td>cosechador-de-heroes-1.1.0-windows.zip</td><td>40,433,117 bytes (38.6 MB)</td><td class="hash">b9583dab1cba438dced98f98f1cc08cc1098366f31b9d030821690234374672b</td></tr></table></div>
+    </section>
+  </main>
+</div><script src="../../assets/idioma.js" defer></script><script>
+(function () {
+  var el = document.getElementById('contador-descargas'); var num = document.getElementById('contador-numero');
+  fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
+    .then(function (r) { if (!r.ok) throw new Error('API'); return r.json(); })
+    .then(function (releases) { var total = 0; releases.forEach(function (rel) { (rel.assets || []).forEach(function (a) { if (/cosechador/i.test(a.name)) total += a.download_count || 0; }); }); num.textContent = new Intl.NumberFormat('pt-BR').format(total); el.hidden = false; })
+    .catch(function () {});
+})();
+</script></body></html>
