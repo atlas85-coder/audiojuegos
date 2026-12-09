@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      if (/\/es\/admin$/.test(path)) {
+        window.location.replace(path + '/' + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de soporte · Cosechador de Héroes</title>
+  <meta name="description" content="Panel privado para gestionar los reportes de Cosechador de Héroes.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../assets/estilo.css">
+  <link rel="stylesheet" href="../../assets/admin.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="pagina admin-pagina">
+    <header class="cabecera admin-cabecera">
+      <a class="marca admin-marca" href="../" aria-label="Volver a Audiojuegos">
+        <img src="../../assets/logo.svg" alt="" width="48" height="48">
+        <span>Atlas Software <small>· Soporte</small></span>
+      </a>
+      <a class="admin-volver" href="../">Volver al sitio</a>
+    </header>
+
+    <main id="contenido">
+      <section id="acceso" class="admin-acceso" aria-labelledby="titulo-acceso">
+        <p class="etiqueta">Panel privado · Cosechador de Héroes</p>
+        <h1 id="titulo-acceso">Reportes de soporte</h1>
+        <p class="entrada">Inicia sesión con el correo administrador. Te enviaremos un enlace de acceso de un solo uso.</p>
+        <form id="form-acceso" class="admin-form-acceso">
+          <label for="correo-admin">Correo electrónico</label>
+          <input id="correo-admin" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="tucorreo@ejemplo.com">
+          <button class="boton" type="submit">Enviar enlace de acceso</button>
+        </form>
+        <p id="mensaje-acceso" class="admin-mensaje" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="panel" class="admin-panel" hidden aria-labelledby="titulo-panel">
+        <div class="admin-titulo-fila">
+          <div>
+            <p class="etiqueta">Administración</p>
+            <h1 id="titulo-panel">Bandeja de reportes</h1>
+          </div>
+          <div class="admin-sesion">
+            <span id="correo-sesion"></span>
+            <button id="cerrar-sesion" class="admin-boton-secundario" type="button">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <div class="admin-resumen" aria-label="Resumen de tickets">
+          <article><strong id="total-tickets">0</strong><span>Reportes en total</span></article>
+          <article><strong id="abiertos-tickets">0</strong><span>Abiertos</span></article>
+          <article><strong id="resueltos-tickets">0</strong><span>Resueltos</span></article>
+        </div>
+
+        <div class="admin-controles">
+          <label class="admin-buscar" for="buscar-ticket">Buscar reportes
+            <input id="buscar-ticket" type="search" placeholder="Título, persona o número…">
+          </label>
+          <div class="admin-filtros" role="group" aria-label="Filtrar reportes">
+            <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" data-filtro="abierto" aria-pressed="false">Abiertos</button>
+            <button type="button" data-filtro="resuelto" aria-pressed="false">Resueltos</button>
+          </div>
+          <button id="actualizar-tickets" class="admin-boton-secundario" type="button">Actualizar</button>
+        </div>
+
+        <p id="mensaje-panel" class="admin-mensaje" role="status" aria-live="polite"></p>
+        <div class="admin-escritorio">
+          <section class="admin-lista" aria-label="Lista de reportes">
+            <div id="lista-tickets" class="admin-tickets"></div>
+            <p id="sin-tickets" class="admin-vacio" hidden>No hay reportes que coincidan con esta búsqueda.</p>
+          </section>
+          <section id="detalle-ticket" class="admin-detalle" aria-label="Detalle del reporte" aria-live="polite">
+            <div class="admin-sin-seleccion">
+              <span aria-hidden="true">✉</span>
+              <h2>Selecciona un reporte</h2>
+              <p>El detalle, los mensajes y las opciones para responder aparecerán aquí.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../../assets/admin.js?v=1"></script>
+</body>
+</html>
