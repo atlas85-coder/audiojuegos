@@ -222,3 +222,102 @@ dl.version dd { margin: 0; }
   .descargas { grid-template-columns: 1fr 1fr; }
   .senales { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Reseñas con calificación */
+:root { --error: #b3261e; }
+@media (prefers-color-scheme: dark) {
+  :root { --error: #ff9d94; }
+}
+
+[hidden] { display: none !important; }
+
+.resumen-resenas { margin: 1.5rem 0 0; }
+.resumen-resenas a { font-weight: 700; }
+
+.resenas-resumen { color: var(--suave); font-size: 1.05rem; }
+.resenas-lista { display: grid; gap: 0.75rem; margin: 1rem 0 0; }
+.resena {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 0.9rem;
+  padding: 1rem 1.25rem;
+}
+.resena-estrellas { margin: 0 0 0.25rem; font-weight: 700; color: var(--acento); }
+.resena-meta { margin: 0; color: var(--suave); font-size: 0.95rem; }
+.resena-nombre { font-weight: 700; color: var(--tinta); }
+.resena-comentario { margin: 0.5rem 0 0; white-space: pre-wrap; }
+.resenas-vacio { color: var(--suave); }
+
+.resenas-acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0; }
+
+button.boton { cursor: pointer; }
+.boton-secundario {
+  display: inline-block;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  padding: 0.8rem 1.25rem;
+  border-radius: 0.6rem;
+  border: 2px solid var(--borde);
+  cursor: pointer;
+}
+.boton-secundario:hover { border-color: var(--acento); }
+button:disabled, .boton:disabled { opacity: 0.55; cursor: not-allowed; }
+button.boton:disabled:hover { background: var(--boton-fondo); color: var(--boton-texto); }
+button.boton-secundario:disabled:hover { border-color: var(--borde); }
+
+.resenas-gracias {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1.25rem;
+  background: var(--tarjeta);
+  border: 1px solid var(--acento);
+  border-radius: 0.9rem;
+  font-weight: 700;
+}
+.resenas-gracias:empty { display: none; }
+.resenas-gracias:focus-visible { outline: 4px solid var(--foco); outline-offset: 3px; }
+
+/* Diálogo de reseña */
+.resenas-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.9rem;
+  background: var(--tarjeta);
+  color: var(--tinta);
+}
+.resenas-dialog::backdrop { background: rgba(10, 20, 35, 0.6); }
+.resenas-dialog fieldset {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.6rem;
+}
+.resenas-dialog legend { font-weight: 700; color: var(--acento); padding: 0 0.35rem; }
+.resenas-estrellas { display: grid; gap: 0.45rem; margin-top: 0.5rem; }
+.resenas-estrellas label { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; }
+.resenas-estrellas input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--acento); cursor: pointer; }
+
+.resenas-campo { margin: 1rem 0 0; }
+.resenas-campo label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+.resenas-campo input, .resenas-campo textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: inherit;
+}
+.resenas-campo input:focus-visible, .resenas-campo textarea:focus-visible,
+.resenas-estrellas input:focus-visible, .resenas-dialog button:focus-visible {
+  outline: 4px solid var(--foco);
+  outline-offset: 2px;
+}
+.resenas-contador { display: block; margin: 0.35rem 0 0; color: var(--suave); font-size: 0.85rem; text-align: right; }
+.resenas-trampa { position: absolute; left: -9999px; top: 0; }
+.resenas-estado { margin: 1rem 0 0; font-weight: 700; min-height: 1.5em; }
+.resenas-estado:empty { min-height: 0; margin: 0; }
+.resenas-estado.error { color: var(--error); }
