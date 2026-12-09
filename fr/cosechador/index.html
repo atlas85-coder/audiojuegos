@@ -26,10 +26,42 @@
     <section aria-labelledby="descargar"><h2 id="descargar">Téléchargement</h2><p>Version 1.1.0, disponible pour Windows.</p>
       <ul class="descargas"><li class="descarga"><h3>Cosechador de Héroes pour Windows</h3><p>Version 1.1.0. Fichier ZIP, 38,6 Mo.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.1.0/cosechador-de-heroes-1.1.0-windows.zip">Télécharger Cosechador de Héroes 1.1.0 pour Windows</a></li></ul>
       <p id="contador-descargas" hidden>Téléchargé <strong id="contador-numero"></strong> fois au total.</p>
+      <p id="resumen-resenas" class="resumen-resenas" hidden></p>
       <h3>Vérification</h3><div class="tabla-datos"><table><caption>Vérifiez que le téléchargement est complet</caption><tr><th>Fichier</th><th>Taille</th><th>SHA-256</th></tr><tr><td>cosechador-de-heroes-1.1.0-windows.zip</td><td>40,433,117 bytes (38.6 MB)</td><td class="hash">b9583dab1cba438dced98f98f1cc08cc1098366f31b9d030821690234374672b</td></tr></table></div>
     </section>
+    <section id="resenas" data-idioma="fr" data-juego="cosechador" aria-labelledby="resenas-titulo">
+      <h2 id="resenas-titulo">Avis</h2>
+      <script type="application/json" class="resenas-textos">
+      {
+        "sinResenasLinea": "Pas encore d’avis",
+        "lineaResumen": "{promedio} sur 5 · {total} avis",
+        "lineaResumenUna": "{promedio} sur 5 · {total} avis",
+        "resumenTexto": "{promedio} sur 5 étoiles, {total} avis",
+        "resumenTextoUna": "{promedio} sur 5 étoiles, {total} avis",
+        "estrellasUna": "1 étoile",
+        "estrellasVarias": "{n} étoiles",
+        "calificacion": "{n} étoiles sur 5",
+        "calificacionUna": "1 étoile sur 5",
+        "anonimo": "Anonyme",
+        "listaVacia": "Aucun avis pour le moment. Soyez la première personne à noter.",
+        "noDisponible": "Les avis ne sont pas disponibles pour le moment.",
+        "verMas": "Voir plus",
+        "calificar": "Noter ce jeu",
+        "leyenda": "Note",
+        "nombreEtiqueta": "Nom",
+        "comentarioEtiqueta": "Commentaire",
+        "trampaEtiqueta": "Site web",
+        "enviar": "Envoyer l’avis",
+        "cancelar": "Annuler",
+        "enviando": "Envoi de l’avis…",
+        "gracias": "Merci pour votre avis !",
+        "errorEnvio": "Impossible d’envoyer l’avis. Veuillez réessayer plus tard.",
+        "yaCalificaste": "Vous avez déjà noté ce jeu"
+      }
+      </script>
+    </section>
   </main>
-</div><script src="../../assets/idioma.js?v=2" defer></script><script>
+</div><script src="../../assets/idioma.js?v=2" defer></script><script src="../../assets/resenas.js?v=1" defer></script><script>
 (function () {
   var el = document.getElementById('contador-descargas'); var num = document.getElementById('contador-numero');
   fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
