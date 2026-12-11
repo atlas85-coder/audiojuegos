@@ -13,6 +13,20 @@ const errorSummary = $('#resumen-error');
 const accountBase = new URL('../es/cuenta/', import.meta.url);
 const accountUrl = (page = '') => new URL(page, accountBase).href;
 
+function postLoginUrl() {
+  const fallback = accountUrl('perfil/');
+  const next = new URLSearchParams(window.location.search).get('next');
+  if (!next) return fallback;
+  try {
+    const requested = new URL(next, window.location.origin);
+    const siteRoot = new URL('../../', accountBase);
+    if (requested.origin === siteRoot.origin && requested.pathname.startsWith(siteRoot.pathname)) {
+      return requested.href;
+    }
+  } catch (_) {}
+  return fallback;
+}
+
 function showStatus(message, type = 'success') {
   if (!status) return;
   status.textContent = message;
@@ -163,7 +177,7 @@ if (page === 'registro') {
     await supabase.rpc('limpiar_nombres_usuario', { p_nombre_usuario: username });
     setBusy(false);
     showStatus('Tu cuenta está lista. Ya has iniciado sesión.');
-    window.location.assign(accountUrl('perfil/'));
+    window.location.assign(postLoginUrl());
   });
 }
 
@@ -179,7 +193,7 @@ if (page === 'iniciar-sesion') {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (error) return showError(errorMessage(error));
-    window.location.assign(accountUrl('perfil/'));
+    window.location.assign(postLoginUrl());
   });
 }
 
