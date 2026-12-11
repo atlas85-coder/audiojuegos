@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Contacto · Audiojuegos · Atlas Software</title>
+  <meta name="description" content="Envía un mensaje al equipo de desarrollo de Audiojuegos.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../assets/estilo.css">
+  <link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body>
+  <div class="pagina">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href="../" aria-label="Audiojuegos, inicio"><img src="../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></a>
+    </header>
+    <main id="contenido" class="contacto-panel">
+      <p class="etiqueta"><a href="../">Audiojuegos</a> · Contacto</p>
+      <h1>Escribe al desarrollador</h1>
+      <p class="entrada contacto-intro">¿Tienes una pregunta, encontraste un problema o quieres compartir una idea? Envía un mensaje desde tu cuenta. Solo tú y el equipo de desarrollo podrán leer la conversación.</p>
+      <p>Los mensajes se guardan como solicitudes privadas en el sistema de soporte. No incluyas contraseñas ni otros datos sensibles. Las respuestas aparecerán aquí; no se envía un aviso por correo.</p>
+
+      <section id="contacto-acceso" class="contacto-caja" aria-labelledby="titulo-contacto-acceso" hidden>
+        <h2 id="titulo-contacto-acceso">Inicia sesión para enviar un mensaje</h2>
+        <p>Usa tu cuenta de Atlas Software. Si aún no tienes una, puedes crearla aquí.</p>
+        <p class="contacto-enlaces"><a id="contacto-iniciar-sesion" href="../cuenta/iniciar-sesion/">Iniciar sesión</a><a id="contacto-crear-cuenta" href="../cuenta/registro/">Crear cuenta</a></p>
+      </section>
+
+      <section id="contacto-perfil-pendiente" class="contacto-caja" aria-labelledby="titulo-perfil-pendiente" hidden>
+        <h2 id="titulo-perfil-pendiente">Completa tu cuenta</h2>
+        <p>Antes de enviar mensajes, elige tu nombre de usuario público.</p>
+        <p><a href="../cuenta/perfil/">Ir a Mi cuenta</a></p>
+      </section>
+
+      <section id="contacto-contenido" hidden>
+        <section class="contacto-caja" aria-labelledby="titulo-nuevo-mensaje">
+          <h2 id="titulo-nuevo-mensaje">Enviar un mensaje</h2>
+          <p id="correo-contacto"></p>
+          <p id="error-nuevo-mensaje" class="contacto-mensaje contacto-error" role="alert" tabindex="-1" hidden></p>
+          <p id="estado-nuevo-mensaje" class="contacto-mensaje" role="status" aria-live="polite" hidden></p>
+          <form id="form-contacto" class="contacto-form" novalidate>
+            <div>
+              <label for="tema-contacto">Tema</label>
+              <select id="tema-contacto" name="tema" required>
+                <option value="pregunta">Pregunta</option>
+                <option value="problema">Problema con un juego</option>
+                <option value="idea">Idea o sugerencia</option>
+                <option value="otro">Otro tema</option>
+              </select>
+            </div>
+            <div>
+              <label for="asunto-contacto">Asunto</label>
+              <input id="asunto-contacto" name="asunto" type="text" maxlength="120" required aria-describedby="ayuda-asunto">
+              <p id="ayuda-asunto" class="contacto-ayuda">Escribe un asunto breve, de 3 a 120 caracteres.</p>
+            </div>
+            <div>
+              <label for="mensaje-contacto">Mensaje</label>
+              <textarea id="mensaje-contacto" name="mensaje" minlength="20" maxlength="5000" required aria-describedby="ayuda-mensaje"></textarea>
+              <p id="ayuda-mensaje" class="contacto-ayuda">De 20 a 5000 caracteres. El mensaje y tu nombre de usuario serán visibles para el equipo de desarrollo.</p>
+            </div>
+            <button type="submit">Enviar mensaje</button>
+          </form>
+        </section>
+
+        <section aria-labelledby="titulo-mis-mensajes">
+          <h2 id="titulo-mis-mensajes">Mis mensajes</h2>
+          <p id="estado-mis-mensajes" role="status" aria-live="polite">Cargando conversaciones…</p>
+          <div id="lista-mensajes" class="contacto-mensajes" aria-busy="true"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../../assets/contacto.js"></script>
+</body>
+</html>
