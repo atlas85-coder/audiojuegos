@@ -11,7 +11,7 @@
   </script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
   <title>COSECHADOR DE HÉROES · Cosechador de Héroes para Windows · Atlas Software</title><meta name="description" content="Administra una mazmorra: atrae héroes con monstruos y tesoros, y activa trampas cuando estén cargados de botín.">
-  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/estilo.css">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/estilo.css"><link rel="stylesheet" href="../../assets/resenas.css">
 </head>
 <body><a class="saltar" href="#contenido">Saltar al contenido</a><div class="pagina">
   <header class="cabecera marca-juego">
@@ -24,9 +24,47 @@
       <ul class="senales"><li><strong>Preparación</strong><span>Coloca monstruos débiles y cofres con tesoros. Deja que el héroe suba de nivel y acumule equipo.</span></li><li><strong>Cosecha</strong><span>Cuando esté confiado y cargado, activa tus trampas: gas venenoso, piso electrificado, colapso del techo o la trampa perfecta.</span></li><li><strong>Mercado negro</strong><span>Vende el equipo robado y compra mejoras y habilidades de administrador.</span></li><li><strong>Sospecha y reputación</strong><span>Si eres demasiado obvio, el héroe huirá y advertirá a otros. Si tu reputación cae a cero, te despiden.</span></li></ul>
     </section>
     <section aria-labelledby="descargar"><h2 id="descargar">Descarga</h2><p>Versión 1.1.0, disponible para Windows.</p>
-      <ul class="descargas"><li class="descarga"><h3>Cosechador de Héroes para Windows</h3><p>Versión 1.1.0. Archivo ZIP, 38.6 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.1.0/cosechador-de-heroes-1.1.0-windows.zip">Descargar Cosechador de Héroes 1.1.0 para Windows</a></li></ul>
+      <ul class="descargas"><li class="descarga"><h3>Cosechador de Héroes para Windows</h3><p>Versión 1.1.0. Archivo ZIP, 38.6 MB.</p><div class="acciones-descarga"><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.1.0/cosechador-de-heroes-1.1.0-windows.zip">Descargar Cosechador de Héroes 1.1.0 para Windows</a><a class="boton boton-secundario" href="#publicar-resena">Publicar una reseña</a><a class="boton boton-secundario" href="#ver-resenas">Ver reseñas</a></div></li></ul>
       <p id="contador-descargas" hidden>Descargado <strong id="contador-numero"></strong> veces en total.</p>
       <h3>Verificación</h3><div class="tabla-datos"><table><caption>Comprueba que el archivo bajó completo</caption><tr><th>Archivo</th><th>Tamaño</th><th>SHA-256</th></tr><tr><td>cosechador-de-heroes-1.1.0-windows.zip</td><td>40,433,117 bytes (38.6 MB)</td><td class="hash">b9583dab1cba438dced98f98f1cc08cc1098366f31b9d030821690234374672b</td></tr></table></div>
+    </section>
+    <section id="ver-resenas" class="resenas" aria-labelledby="titulo-resenas">
+      <h2 id="titulo-resenas">Reseñas de Cosechador de Héroes</h2>
+      <p>Lee las opiniones de la comunidad. Para publicar, necesitas una cuenta de Atlas Software y un nombre de usuario público. Cada cuenta puede dejar una reseña y cambiarla o eliminarla después.</p>
+      <p id="resenas-resumen" class="resenas-resumen" role="status" aria-live="polite">Cargando reseñas…</p>
+      <div id="lista-resenas" class="lista-resenas" aria-busy="true"></div>
+      <p id="error-lista-resenas" class="resenas-mensaje resenas-error" role="alert" hidden></p>
+
+      <section id="publicar-resena" class="resena-editor" aria-labelledby="titulo-publicar-resena">
+        <h3 id="titulo-publicar-resena">Publicar una reseña</h3>
+        <p>Tu nombre de usuario y tu comentario serán públicos. No incluyas datos personales.</p>
+        <p id="mensaje-iniciar-sesion" hidden>Para publicar, <a id="enlace-iniciar-sesion" href="../cuenta/iniciar-sesion/">inicia sesión</a> o <a id="enlace-crear-cuenta" href="../cuenta/registro/">crea una cuenta</a>.</p>
+        <p id="mensaje-completar-perfil" hidden>Para publicar, primero elige tu nombre de usuario público en <a href="../cuenta/perfil/">Mi cuenta</a>.</p>
+        <form id="form-resena" class="cuenta-form" novalidate hidden>
+          <p id="error-resena" class="resenas-mensaje resenas-error" role="alert" tabindex="-1" hidden></p>
+          <p id="estado-resena" class="resenas-mensaje" role="status" aria-live="polite" hidden></p>
+          <fieldset aria-describedby="ayuda-puntuacion">
+            <legend>Puntuación (obligatoria)</legend>
+            <p id="ayuda-puntuacion" class="ayuda-campo">Elige una opción del 1, que es la menor puntuación, al 5, que es la mayor.</p>
+            <div class="puntuaciones">
+              <label><input type="radio" name="puntuacion" value="1" required>1 de 5: No me gustó</label>
+              <label><input type="radio" name="puntuacion" value="2">2 de 5: No fue para mí</label>
+              <label><input type="radio" name="puntuacion" value="3">3 de 5: Estuvo bien</label>
+              <label><input type="radio" name="puntuacion" value="4">4 de 5: Me gustó</label>
+              <label><input type="radio" name="puntuacion" value="5">5 de 5: Me encantó</label>
+            </div>
+          </fieldset>
+          <div>
+            <label for="comentario-resena">Comentario</label>
+            <textarea id="comentario-resena" name="comentario" minlength="10" maxlength="1200" required aria-describedby="ayuda-comentario-resena"></textarea>
+            <p id="ayuda-comentario-resena" class="ayuda-campo">Escribe entre 10 y 1200 caracteres. Tu opinión se mostrará públicamente.</p>
+          </div>
+          <div class="resena-botones">
+            <button id="guardar-resena" type="submit">Publicar reseña</button>
+            <button id="eliminar-resena" class="secundario" type="button" hidden>Eliminar mi reseña</button>
+          </div>
+        </form>
+      </section>
     </section>
   </main>
 </div><script src="../../assets/idioma.js?v=2" defer></script><script>
@@ -37,4 +75,4 @@
     .then(function (releases) { var total = 0; releases.forEach(function (rel) { (rel.assets || []).forEach(function (a) { if (/cosechador/i.test(a.name)) total += a.download_count || 0; }); }); num.textContent = new Intl.NumberFormat('es-MX').format(total); el.hidden = false; })
     .catch(function () {});
 })();
-</script></body></html>
+</script><script type="module" src="../../assets/cosechador-resenas.js"></script></body></html>
