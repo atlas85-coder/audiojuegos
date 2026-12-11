@@ -1,10 +1,42 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const ADMIN_REDIRECT_URL = 'https://atlas85-coder.github.io/audiojuegos/es/admin-contacto/';
+const authCallback = (() => {
+  const params = new URLSearchParams(window.location.search);
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  hashParams.forEach((value, key) => {
+    if (!params.has(key)) params.set(key, value);
+  });
+  return {
+    present: ['code', 'access_token', 'error', 'error_code', 'error_description'].some((key) => params.has(key)),
+    error: params.get('error_code') || params.get('error') || params.get('error_description') || ''
+  };
+})();
+
+function removeAuthCallbackFromAddressBar() {
+  const url = new URL(window.location.href);
+  ['code', 'access_token', 'refresh_token', 'token_type', 'expires_in', 'expires_at', 'error', 'error_code', 'error_description', 'provider_token', 'provider_refresh_token'].forEach((key) => {
+    url.searchParams.delete(key);
+  });
+  const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+  ['code', 'access_token', 'refresh_token', 'token_type', 'expires_in', 'expires_at', 'error', 'error_code', 'error_description', 'provider_token', 'provider_refresh_token'].forEach((key) => {
+    hash.delete(key);
+  });
+  url.hash = hash.toString() ? `#${hash.toString()}` : '';
+  window.history.replaceState(window.history.state, document.title, url);
+}
+
 const supabase = createClient(
   'https://ilzdgjecfiajxnftpiws.supabase.co',
   'sb_publishable_JIrPSDwByDLPZmz3lDw02Q_m_aNrV7F',
-  { auth: { detectSessionInUrl: true, flowType: 'pkce' } }
+  {
+    auth: {
+      detectSessionInUrl: true,
+      // Email clients often open links in a separate browser context without the PKCE verifier.
+      // Implicit callbacks return the short-lived sign-in session in the URL fragment instead.
+      flowType: 'implicit'
+    }
+  }
 );
 
 const $ = (id) => document.getElementById(id);
@@ -44,12 +76,12 @@ function statusText(value) {
   return ({ abierto: 'Abierto', en_revision: 'En revisión', resuelto: 'Resuelto', cerrado: 'Cerrado' })[value] || 'Abierto';
 }
 
-function showLogin(text = '') {
+function showLogin(text = '', isError = false) {
   verifiedUserId = null;
   adminUser = null;
   panel.hidden = true;
   loginSection.hidden = false;
-  setMessage(loginMessage, text);
+  setMessage(loginMessage, text, isError);
 }
 
 async function checkAdminSession(session) {
@@ -63,7 +95,7 @@ async function checkAdminSession(session) {
   const { data: authorized, error } = await supabase.rpc('is_atlas_ticket_admin');
   if (error || authorized !== true) {
     await supabase.auth.signOut();
-    showLogin('Esta cuenta no está autorizada para leer ni responder mensajes de Audiojuegos.');
+    showLogin('Esta cuenta no está autorizada para leer ni responder mensajes de Audiojuegos.', true);
     return;
   }
 
@@ -319,8 +351,19 @@ supabase.auth.onAuthStateChange((event, session) => {
 
 async function start() {
   const { data: { session }, error } = await supabase.auth.getSession();
+  if (authCallback.present) removeAuthCallbackFromAddressBar();
   if (error) {
-    showLogin('No se pudo comprobar la sesión. Actualiza la página e inténtalo de nuevo.');
+    showLogin('No se pudo completar el acceso. Solicita un enlace nuevo y vuelve a abrirlo.', true);
+    return;
+  }
+  if (!session && authCallback.present) {
+    const expired = /expired|invalid|otp_expired/i.test(authCallback.error);
+    showLogin(
+      expired
+        ? 'El enlace ya venció o fue utilizado. Solicita uno nuevo y abre el correo más reciente.'
+        : 'No se pudo completar el acceso desde el correo. Solicita un enlace nuevo y vuelve a abrirlo.',
+      true
+    );
     return;
   }
   await checkAdminSession(session);
