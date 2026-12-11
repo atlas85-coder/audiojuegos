@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Elegir una contraseña nueva · Audiojuegos · Atlas Software</title>
+  <meta name="description" content="Gestiona tu cuenta de Atlas Software.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo.svg">
+  <link rel="stylesheet" href="../../../assets/estilo.css">
+  <link rel="stylesheet" href="../../../assets/cuenta.css">
+</head>
+<body data-page="restablecer">
+  <div class="pagina">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href="../" aria-label="Audiojuegos, inicio"><img src="../../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></a>
+    </header>
+    <main id="contenido" class="cuenta-panel">
+      <p class="etiqueta"><a href="../">Audiojuegos</a> · Cuenta</p>
+      <h1>Elegir una contraseña nueva</h1>
+      <p id="resumen-error" class="resumen-error" role="alert" tabindex="-1" hidden></p>
+      <p id="estado" class="mensaje" role="status" aria-live="polite" hidden></p>
+      <p>Abre esta página desde el enlace que te enviamos por correo. El enlace es temporal y de un solo uso.</p><form class="cuenta-form" data-form novalidate><div><label for="nueva-contrasena">Nueva contraseña</label><input id="nueva-contrasena" name="password" type="password" autocomplete="new-password" minlength="6" required aria-describedby="ayuda-contrasena"><p class="ayuda-campo" id="ayuda-contrasena">Debe tener al menos 6 caracteres.</p></div><div><label for="confirmar-contrasena">Repite la contraseña</label><input id="confirmar-contrasena" name="confirmar_contrasena" type="password" autocomplete="new-password" minlength="6" required></div><button type="submit">Guardar contraseña</button></form><p class="cuenta-enlaces"><a href="../recuperar/">Solicitar otro enlace</a></p>
+    </main>
+  </div>
+  <script type="module" src="../../../assets/cuenta.js"></script>
+</body>
+</html>

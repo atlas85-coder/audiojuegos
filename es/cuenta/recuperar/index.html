@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Recuperar contraseña · Audiojuegos · Atlas Software</title>
+  <meta name="description" content="Gestiona tu cuenta de Atlas Software.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo.svg">
+  <link rel="stylesheet" href="../../../assets/estilo.css">
+  <link rel="stylesheet" href="../../../assets/cuenta.css">
+</head>
+<body data-page="recuperar">
+  <div class="pagina">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href="../" aria-label="Audiojuegos, inicio"><img src="../../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></a>
+    </header>
+    <main id="contenido" class="cuenta-panel">
+      <p class="etiqueta"><a href="../">Audiojuegos</a> · Cuenta</p>
+      <h1>Recuperar contraseña</h1>
+      <p id="resumen-error" class="resumen-error" role="alert" tabindex="-1" hidden></p>
+      <p id="estado" class="mensaje" role="status" aria-live="polite" hidden></p>
+      <p>Escribe el correo de tu cuenta. Si existe, te enviaremos un enlace para elegir una contraseña nueva.</p><form class="cuenta-form" data-form novalidate><div><label for="correo">Correo electrónico</label><input id="correo" name="email" type="email" autocomplete="email" required></div><button type="submit">Enviar enlace</button></form><p class="cuenta-enlaces"><a href="../iniciar-sesion/">Volver a Iniciar sesión</a></p>
+    </main>
+  </div>
+  <script type="module" src="../../../assets/cuenta.js"></script>
+</body>
+</html>
