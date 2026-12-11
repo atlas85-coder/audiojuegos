@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bandeja de contacto · Administración · Atlas Software</title>
+  <meta name="description" content="Panel privado para leer y responder los mensajes de Contacto de Audiojuegos.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../assets/estilo.css">
+  <link rel="stylesheet" href="../../assets/admin.css">
+  <link rel="stylesheet" href="../../assets/admin-contacto.css">
+</head>
+<body>
+  <div class="pagina admin-pagina">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera admin-cabecera">
+      <a class="marca admin-marca" href="../contacto/">Atlas Software <small>· Bandeja privada de contacto</small></a>
+    </header>
+    <main id="contenido">
+      <section id="acceso" class="admin-acceso" aria-labelledby="titulo-acceso">
+        <p class="etiqueta">Solo para el equipo autorizado</p>
+        <h1 id="titulo-acceso">Acceso a mensajes</h1>
+        <p>Escribe el correo autorizado. Te enviaremos un enlace de acceso. La autorización se comprueba de nuevo antes de mostrar los mensajes.</p>
+        <form id="form-acceso" class="admin-form-acceso">
+          <label for="correo-admin">Correo de tu cuenta de Atlas Software</label>
+          <input id="correo-admin" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <button class="boton" type="submit">Enviar enlace de acceso</button>
+        </form>
+        <p id="mensaje-acceso" class="admin-mensaje" role="status" aria-live="polite"></p>
+        <p class="admin-volver"><a href="../contacto/">Volver a Contacto</a></p>
+      </section>
+
+      <section id="panel" class="admin-panel" aria-labelledby="titulo-panel" hidden>
+        <div class="admin-titulo-fila">
+          <div>
+            <p class="etiqueta">Panel privado</p>
+            <h1 id="titulo-panel">Mensajes de contacto</h1>
+          </div>
+          <div class="admin-sesion">
+            <span id="correo-sesion"></span>
+            <button id="actualizar-tickets" class="admin-boton-secundario" type="button">Actualizar</button>
+            <button id="cerrar-sesion" class="admin-boton-secundario" type="button">Cerrar sesión</button>
+          </div>
+        </div>
+        <p id="mensaje-panel" class="admin-mensaje" role="status" aria-live="polite"></p>
+
+        <div class="admin-resumen contacto-admin-resumen" aria-label="Resumen de mensajes">
+          <article><strong id="total-tickets">0</strong><span>Mensajes</span></article>
+          <article><strong id="abiertos-tickets">0</strong><span>Abiertos</span></article>
+          <article><strong id="revision-tickets">0</strong><span>En revisión</span></article>
+          <article><strong id="resueltos-tickets">0</strong><span>Resueltos o cerrados</span></article>
+        </div>
+
+        <div class="admin-controles">
+          <label class="admin-buscar" for="buscar-ticket">Buscar en asunto, nombre o mensaje
+            <input id="buscar-ticket" type="search" autocomplete="off">
+          </label>
+          <div class="admin-filtros" role="group" aria-label="Filtrar mensajes">
+            <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" data-filtro="abierto" aria-pressed="false">Abiertos</button>
+            <button type="button" data-filtro="en_revision" aria-pressed="false">En revisión</button>
+            <button type="button" data-filtro="resuelto" aria-pressed="false">Resueltos</button>
+            <button type="button" data-filtro="cerrado" aria-pressed="false">Cerrados</button>
+          </div>
+        </div>
+
+        <div class="admin-escritorio">
+          <section class="admin-lista" aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista" class="admin-seccion-titulo">Bandeja</h2>
+            <div id="lista-tickets" class="admin-tickets" aria-label="Mensajes de contacto"></div>
+            <p id="sin-tickets" class="admin-vacio" hidden>No hay mensajes que coincidan con este filtro.</p>
+          </section>
+          <section id="detalle-ticket" class="admin-detalle" aria-label="Detalle de la conversación" aria-live="polite">
+            <div class="admin-sin-seleccion"><span aria-hidden="true">✉</span><h2>Elige un mensaje</h2><p>El mensaje y la conversación aparecerán aquí.</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../../assets/admin-contacto.js"></script>
+</body>
+</html>
