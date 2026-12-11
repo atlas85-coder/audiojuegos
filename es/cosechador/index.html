@@ -20,6 +20,26 @@
   </header>
   <nav class="volver" aria-label="Idioma"><a href="../">Volver a Audiojuegos</a></nav>
   <main id="contenido"><p class="etiqueta">En español · Windows</p><h1>COSECHADOR DE HÉROES</h1><p class="entrada">Administra una mazmorra: atrae héroes con monstruos y tesoros, y activa trampas cuando estén cargados de botín.</p>
+    <section class="resumen-opiniones" aria-labelledby="titulo-opiniones">
+      <div class="resumen-opiniones-texto">
+        <p class="etiqueta">Opiniones de la comunidad</p>
+        <h2 id="titulo-opiniones">¿Qué dicen quienes ya juegan?</h2>
+        <p id="resenas-resumen" class="resenas-resumen" role="status" aria-live="polite">Cargando opiniones…</p>
+        <span id="resenas-estrellas" class="estrellas-visual" aria-hidden="true">★★★★★</span>
+        <p>Las reseñas se publican desde cuentas de Atlas Software.</p>
+        <a class="boton boton-secundario" href="#ver-resenas">Leer reseñas y opinar</a>
+      </div>
+      <figure class="grafico-resenas" aria-labelledby="titulo-grafico-resenas">
+        <figcaption id="titulo-grafico-resenas">Puntuaciones de la comunidad</figcaption>
+        <ol class="barras-resenas">
+          <li><label for="barra-5">5 estrellas</label><progress id="barra-5" max="1" value="0">0</progress><span id="cuenta-5">0 opiniones</span></li>
+          <li><label for="barra-4">4 estrellas</label><progress id="barra-4" max="1" value="0">0</progress><span id="cuenta-4">0 opiniones</span></li>
+          <li><label for="barra-3">3 estrellas</label><progress id="barra-3" max="1" value="0">0</progress><span id="cuenta-3">0 opiniones</span></li>
+          <li><label for="barra-2">2 estrellas</label><progress id="barra-2" max="1" value="0">0</progress><span id="cuenta-2">0 opiniones</span></li>
+          <li><label for="barra-1">1 estrella</label><progress id="barra-1" max="1" value="0">0</progress><span id="cuenta-1">0 opiniones</span></li>
+        </ol>
+      </figure>
+    </section>
     <section aria-labelledby="como-jugar"><h2 id="como-jugar">¿Cómo se juega?</h2><p>Eres el administrador de una mazmorra. Los héroes entran creyendo que son los protagonistas de una aventura. Tu trabajo tiene dos fases:</p>
       <ul class="senales"><li><strong>Preparación</strong><span>Coloca monstruos débiles y cofres con tesoros. Deja que el héroe suba de nivel y acumule equipo.</span></li><li><strong>Cosecha</strong><span>Cuando esté confiado y cargado, activa tus trampas: gas venenoso, piso electrificado, colapso del techo o la trampa perfecta.</span></li><li><strong>Mercado negro</strong><span>Vende el equipo robado y compra mejoras y habilidades de administrador.</span></li><li><strong>Sospecha y reputación</strong><span>Si eres demasiado obvio, el héroe huirá y advertirá a otros. Si tu reputación cae a cero, te despiden.</span></li></ul>
     </section>
@@ -31,7 +51,6 @@
     <section id="ver-resenas" class="resenas" aria-labelledby="titulo-resenas">
       <h2 id="titulo-resenas">Reseñas de Cosechador de Héroes</h2>
       <p>Lee las opiniones de la comunidad. Para publicar, necesitas una cuenta de Atlas Software y un nombre de usuario público. Cada cuenta puede dejar una reseña y cambiarla o eliminarla después.</p>
-      <p id="resenas-resumen" class="resenas-resumen" role="status" aria-live="polite">Cargando reseñas…</p>
       <div id="lista-resenas" class="lista-resenas" aria-busy="true"></div>
       <p id="error-lista-resenas" class="resenas-mensaje resenas-error" role="alert" hidden></p>
 
@@ -47,11 +66,11 @@
             <legend>Puntuación (obligatoria)</legend>
             <p id="ayuda-puntuacion" class="ayuda-campo">Elige una opción del 1, que es la menor puntuación, al 5, que es la mayor.</p>
             <div class="puntuaciones">
-              <label><input type="radio" name="puntuacion" value="1" required>1 de 5: No me gustó</label>
-              <label><input type="radio" name="puntuacion" value="2">2 de 5: No fue para mí</label>
-              <label><input type="radio" name="puntuacion" value="3">3 de 5: Estuvo bien</label>
-              <label><input type="radio" name="puntuacion" value="4">4 de 5: Me gustó</label>
-              <label><input type="radio" name="puntuacion" value="5">5 de 5: Me encantó</label>
+              <label><input type="radio" name="puntuacion" value="1" required>1 estrella</label>
+              <label><input type="radio" name="puntuacion" value="2">2 estrellas</label>
+              <label><input type="radio" name="puntuacion" value="3">3 estrellas</label>
+              <label><input type="radio" name="puntuacion" value="4">4 estrellas</label>
+              <label><input type="radio" name="puntuacion" value="5">5 estrellas</label>
             </div>
           </fieldset>
           <div>
@@ -65,6 +84,7 @@
           </div>
         </form>
       </section>
+      <p class="contacto-atajo">¿Necesitas ayuda con el juego? <a href="../contacto/">Escribe al desarrollador</a>.</p>
     </section>
   </main>
 </div><script src="../../assets/idioma.js?v=2" defer></script><script>
