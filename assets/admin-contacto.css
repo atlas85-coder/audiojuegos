@@ -1,0 +1,12 @@
+/* Bandeja separada para mensajes de la web Atlas, sin alterar el panel de Cosechador. */
+.contacto-admin-resumen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.admin-seccion-titulo { margin: 0; padding: 1rem; border-bottom: 1px solid var(--borde); font-size: 1.1rem; }
+.admin-contacto-chip[data-status="en_revision"] { background: color-mix(in srgb, #f5a623 30%, var(--tarjeta)); }
+.admin-contacto-chip[data-status="cerrado"] { background: color-mix(in srgb, var(--suave) 18%, var(--tarjeta)); }
+.admin-ticket:focus-visible, .admin-filtros button:focus-visible, .admin-boton-secundario:focus-visible, .admin-respuesta textarea:focus-visible, .admin-estado select:focus-visible, .admin-estado button:focus-visible, .admin-form-acceso button:focus-visible, .admin-form-acceso input:focus-visible { outline: 4px solid var(--foco); outline-offset: 3px; }
+.admin-ticket[aria-current="true"] { box-shadow: inset 4px 0 var(--acento); }
+.admin-panel[hidden], .admin-acceso[hidden] { display: none; }
+#detalle-ticket[aria-busy="true"] { opacity: 0.75; }
+.admin-respuesta textarea[aria-invalid="true"] { border-color: #b42318; }
+@media (max-width: 50rem) { .contacto-admin-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 32rem) { .contacto-admin-resumen { grid-template-columns: 1fr 1fr; } .admin-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
