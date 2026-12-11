@@ -65,8 +65,20 @@ function errorMessage(error) {
   return 'No se pudo completar la solicitud. Comprueba tu conexión e inténtalo de nuevo.';
 }
 
+function usernameSaveError(error) {
+  const message = `${error?.message || ''} ${error?.code || ''}`;
+  if (/duplicate key|unique constraint|23505|database error (saving|creating) new user/i.test(message)) {
+    return 'Ese nombre de usuario ya está ocupado. Prueba con otro.';
+  }
+  return errorMessage(error);
+}
+
 function validEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function normalizeUsername(value) {
+  return value.trim().toLowerCase();
 }
 
 function validUsername(value) {
@@ -80,32 +92,78 @@ announceFocusOnError();
 
 const page = document.body.dataset.page;
 
+let registrationSessionCreated = false;
+
 if (page === 'registro') {
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     clearMessages();
     const email = form.elements.email.value.trim();
     const password = form.elements.password.value;
-    const username = form.elements.nombre_usuario.value.trim();
+    const username = form.elements.nombre_usuario.value.trim().normalize('NFC');
     if (!validEmail(email)) return showError('Escribe un correo electrónico válido.', 'email');
     if (password.length < 6) return showError('La contraseña debe tener al menos 6 caracteres.', 'password');
     if (!validUsername(username)) return showError('Usa entre 3 y 24 letras o números. También puedes usar guion y guion bajo, sin espacios.', 'nombre_usuario');
 
     setBusy(true, 'Creando cuenta…');
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { nombre_usuario: username }, emailRedirectTo: accountUrl('') }
-    });
-    setBusy(false);
-    if (error) return showError(errorMessage(error));
-    if (data.session) {
-      showStatus('Tu cuenta está lista. Ya has iniciado sesión.');
-      window.location.assign(accountUrl('perfil/'));
-    } else {
-      showStatus('Si el registro se completó, recibirás un correo con los siguientes pasos. Revisa también la carpeta de correo no deseado.');
-      form.reset();
+    let { data: { session } } = await supabase.auth.getSession();
+    if (session && session.user.email?.toLowerCase() !== email.toLowerCase()) {
+      setBusy(false);
+      return showError('Hay otra cuenta abierta en este navegador. Cierra sesión antes de crear una cuenta distinta.');
     }
+
+    if (!session && !registrationSessionCreated) {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { nombre_usuario_pendiente: username },
+          emailRedirectTo: accountUrl('')
+        }
+      });
+      if (error) {
+        setBusy(false);
+        return showError(errorMessage(error));
+      }
+      session = data.session;
+      if (!session) {
+        setBusy(false);
+        showStatus('La cuenta se creó. Si se solicita confirmar el correo, abre el enlace y luego inicia sesión para terminar de elegir tu nombre público.');
+        form.reset();
+        return;
+      }
+      registrationSessionCreated = true;
+    }
+
+    if (!session) {
+      setBusy(false);
+      return showError('Inicia sesión para terminar de elegir tu nombre de usuario.');
+    }
+
+    const { data: reserved, error: reserveError } = await supabase.rpc('reservar_nombre_usuario', {
+      p_nombre_usuario: username
+    });
+    if (reserveError) {
+      setBusy(false);
+      return showError(errorMessage(reserveError));
+    }
+    if (!reserved) {
+      setBusy(false);
+      return showError('Ese nombre de usuario ya está ocupado. La cuenta ya se creó; prueba con otro nombre.', 'nombre_usuario');
+    }
+
+    const { error: updateError } = await supabase.auth.updateUser({
+      data: { nombre_usuario: username, nombre_usuario_pendiente: null }
+    });
+    if (updateError) {
+      await supabase.rpc('liberar_nombre_usuario', { p_nombre_usuario: username });
+      setBusy(false);
+      return showError(usernameSaveError(updateError), 'nombre_usuario');
+    }
+    await supabase.rpc('limpiar_nombres_usuario', { p_nombre_usuario: username });
+    setBusy(false);
+    showStatus('Tu cuenta está lista. Ya has iniciado sesión.');
+    window.location.assign(accountUrl('perfil/'));
   });
 }
 
@@ -149,7 +207,7 @@ if (page === 'restablecer') {
     if (data.session) {
       recoveryReady = true;
       showStatus('Enlace válido. Escribe tu nueva contraseña.');
-      $('#campo-nueva-contrasena')?.focus();
+      $('#nueva-contrasena')?.focus();
     }
   };
   enableIfRecoverySession();
@@ -157,7 +215,7 @@ if (page === 'restablecer') {
     if (event === 'PASSWORD_RECOVERY' || event === 'SIGNED_IN') {
       recoveryReady = true;
       showStatus('Enlace válido. Escribe tu nueva contraseña.');
-      $('#campo-nueva-contrasena')?.focus();
+      $('#nueva-contrasena')?.focus();
     }
   });
   form?.addEventListener('submit', async (event) => {
@@ -181,6 +239,7 @@ if (page === 'restablecer') {
 if (page === 'perfil') {
   const emailOutput = $('#correo-actual');
   const usernameOutput = $('#nombre-actual');
+  let currentUsername = '';
   async function loadProfile() {
     const { data: { user }, error } = await supabase.auth.getUser();
     if (error || !user) {
@@ -188,23 +247,54 @@ if (page === 'perfil') {
       return;
     }
     emailOutput.textContent = user.email || 'No disponible';
-    usernameOutput.textContent = user.user_metadata?.nombre_usuario || 'Sin nombre de usuario';
+    currentUsername = user.user_metadata?.nombre_usuario || '';
+    usernameOutput.textContent = currentUsername || 'Sin nombre de usuario';
     const usernameInput = form?.elements.namedItem('nombre_usuario');
-    if (usernameInput) usernameInput.value = user.user_metadata?.nombre_usuario || '';
+    if (usernameInput) usernameInput.value = currentUsername || user.user_metadata?.nombre_usuario_pendiente || '';
+    if (!currentUsername && user.user_metadata?.nombre_usuario_pendiente) {
+      showStatus('Tu cuenta todavía no tiene un nombre público. Revisa el nombre propuesto y guárdalo para terminar.');
+    }
   }
   loadProfile();
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     clearMessages();
-    const username = form.elements.nombre_usuario.value.trim();
+    const username = form.elements.nombre_usuario.value.trim().normalize('NFC');
     if (!validUsername(username)) return showError('Usa entre 3 y 24 letras o números. También puedes usar guion y guion bajo, sin espacios.', 'nombre_usuario');
-    setBusy(true, 'Guardando…');
-    const { error } = await supabase.auth.updateUser({ data: { nombre_usuario: username } });
-    setBusy(false);
-    if (error) return showError(errorMessage(error));
+    setBusy(true, 'Revisando nombre…');
+    const { data: reserved, error: reserveError } = await supabase.rpc('reservar_nombre_usuario', {
+      p_nombre_usuario: username
+    });
+    if (reserveError) {
+      setBusy(false);
+      return showError(errorMessage(reserveError));
+    }
+    if (!reserved) {
+      setBusy(false);
+      return showError('Ese nombre de usuario ya está ocupado. Prueba con otro.', 'nombre_usuario');
+    }
+
+    const { error: updateError } = await supabase.auth.updateUser({
+      data: { nombre_usuario: username, nombre_usuario_pendiente: null }
+    });
+    if (updateError) {
+      if (normalizeUsername(currentUsername) !== normalizeUsername(username)) {
+        await supabase.rpc('liberar_nombre_usuario', { p_nombre_usuario: username });
+      }
+      setBusy(false);
+      return showError(usernameSaveError(updateError), 'nombre_usuario');
+    }
+
+    const { error: cleanupError } = await supabase.rpc('limpiar_nombres_usuario', {
+      p_nombre_usuario: username
+    });
+    currentUsername = username;
     usernameOutput.textContent = username;
-    showStatus('Tu nombre de usuario se actualizó.');
+    setBusy(false);
+    showStatus(cleanupError
+      ? 'Tu nombre de usuario se actualizó. La reserva anterior se limpiará más tarde.'
+      : 'Tu nombre de usuario se actualizó.');
   });
 
   const passwordForm = $('#form-contrasena');
