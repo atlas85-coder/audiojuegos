@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mi cuenta · Audiojuegos · Atlas Software</title>
+  <meta name="description" content="Gestiona tu cuenta de Atlas Software.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo.svg">
+  <link rel="stylesheet" href="../../../assets/estilo.css">
+  <link rel="stylesheet" href="../../../assets/cuenta.css">
+</head>
+<body data-page="perfil">
+  <div class="pagina">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href="../" aria-label="Audiojuegos, inicio"><img src="../../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></a>
+    </header>
+    <main id="contenido" class="cuenta-panel">
+      <p class="etiqueta"><a href="../">Audiojuegos</a> · Cuenta</p>
+      <h1>Mi cuenta</h1>
+      <p id="resumen-error" class="resumen-error" role="alert" tabindex="-1" hidden></p>
+      <p id="estado" class="mensaje" role="status" aria-live="polite" hidden></p>
+      <p>Esta cuenta se comparte con los juegos de Atlas Software.</p><dl class="datos-cuenta"><dt>Correo electrónico</dt><dd id="correo-actual">Cargando…</dd><dt>Nombre de usuario</dt><dd id="nombre-actual">Cargando…</dd></dl><h2>Cambiar nombre de usuario</h2><form class="cuenta-form" data-form novalidate><div><label for="usuario">Nombre de usuario</label><input id="usuario" name="nombre_usuario" type="text" autocomplete="username" minlength="3" maxlength="24" required aria-describedby="ayuda-usuario"><p class="ayuda-campo" id="ayuda-usuario">De 3 a 24 letras o números. Se permiten guion y guion bajo, sin espacios. No se comprueba que sea único.</p></div><button type="submit">Guardar nombre de usuario</button></form><h2>Cambiar contraseña</h2><form id="form-contrasena" class="cuenta-form" novalidate><div><label for="contrasena">Nueva contraseña</label><input id="contrasena" name="password" type="password" autocomplete="new-password" minlength="6" required aria-describedby="ayuda-contrasena"><p class="ayuda-campo" id="ayuda-contrasena">Debe tener al menos 6 caracteres.</p></div><button type="submit">Guardar contraseña</button><p id="estado-contrasena" role="status" aria-live="polite"></p></form><div class="cuenta-acciones"><button id="cerrar-sesion" type="button">Cerrar sesión</button></div>
+    </main>
+  </div>
+  <script type="module" src="../../../assets/cuenta.js"></script>
+</body>
+</html>
