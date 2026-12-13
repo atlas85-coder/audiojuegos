@@ -13,26 +13,25 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Preparar Python
-        uses: actions/setup-python@v5
+      - name: Obtener los archivos de la versión
+        uses: actions/checkout@v4
         with:
-          python-version: '3.x'
+          ref: v1.2.0
 
-      - name: Descargar y verificar archivos de Windows y Android
+      - name: Preparar y verificar archivos de Windows y Android
         env:
-          WINDOWS_DRIVE_ID: 1T88uDSiS1fGkZcJiw4aN29goMAoUGbL9
+          WINDOWS_SOURCE: cosechador/releases/cosechador-de-heroes-1.2.0-windows.zip
           WINDOWS_ASSET: cosechador-de-heroes-1.2.0-windows.zip
           WINDOWS_SHA256: b6c8b5c9123f2997d060303063b54265e2dd3d5785fef4d1877636391e2ce72a
           WINDOWS_SIZE: '19748640'
-          ANDROID_DRIVE_ID: 1KRN7sazbnF2Pj9St1T3NQT7a70lV_XcY
+          ANDROID_SOURCE: cosechador/android/Cosechador-de-Heroes-Android.apk
           ANDROID_ASSET: cosechador-de-heroes-1.2.0-android.apk
           ANDROID_SHA256: 5c877391d55cbbd349c89722c1f105e037acfc6898df869a2578dacc7139e98a
           ANDROID_SIZE: '25613569'
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check gdown
-          gdown "https://drive.google.com/uc?id=$WINDOWS_DRIVE_ID" --output "$WINDOWS_ASSET"
-          gdown "https://drive.google.com/uc?id=$ANDROID_DRIVE_ID" --output "$ANDROID_ASSET"
+          cp "$WINDOWS_SOURCE" "$WINDOWS_ASSET"
+          cp "$ANDROID_SOURCE" "$ANDROID_ASSET"
           test "$(stat -c '%s' "$WINDOWS_ASSET")" = "$WINDOWS_SIZE"
           test "$(stat -c '%s' "$ANDROID_ASSET")" = "$ANDROID_SIZE"
           echo "$WINDOWS_SHA256  $WINDOWS_ASSET" | sha256sum --check --strict
