@@ -5,6 +5,7 @@ const supabase = createClient(
   'sb_publishable_JIrPSDwByDLPZmz3lDw02Q_m_aNrV7F',
   { auth: { detectSessionInUrl: true, flowType: 'pkce' } }
 );
+window.audiojuegosSupabase = supabase;
 
 const $ = (selector) => document.querySelector(selector);
 const list = $('#lista-resenas');

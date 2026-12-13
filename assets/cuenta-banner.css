@@ -1,0 +1,86 @@
+.cuenta-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100vw;
+  max-width: 100vw;
+  margin: 0 0 1.5rem calc(50% - 50vw);
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 4px solid #f5a623;
+  background: #10233e;
+  color: #fff;
+  box-shadow: 0 0.35rem 1rem rgb(0 0 0 / 22%);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.cuenta-banner-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(100%, 78rem);
+  margin-inline: auto;
+}
+.cuenta-banner-texto { min-width: 0; }
+.cuenta-banner-etiqueta {
+  margin: 0 0 .2rem;
+  color: #f5a623;
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.cuenta-banner-titulo {
+  margin: 0 0 .3rem;
+  color: #fff;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  line-height: 1.25;
+}
+.cuenta-banner-intro, .cuenta-banner-cuenta-existente { margin: .3rem 0; max-width: 70rem; }
+.cuenta-banner-cuenta-existente { color: #e7edf5; font-size: .94rem; }
+.cuenta-banner-acciones {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .55rem;
+}
+.cuenta-banner-acciones a, .cuenta-banner-acciones button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  padding: .6rem .85rem;
+  border: 2px solid transparent;
+  border-radius: .55rem;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cuenta-banner-crear { background: #f5a623; color: #10233e; }
+.cuenta-banner-crear:hover { background: #ffd27b; }
+.cuenta-banner-iniciar { border-color: #fff !important; background: transparent; color: #fff; }
+.cuenta-banner-iniciar:hover { background: rgb(255 255 255 / 12%); }
+.cuenta-banner-despues { background: transparent; color: #fff; }
+.cuenta-banner-despues:hover { background: rgb(255 255 255 / 12%); }
+.cuenta-banner-acciones a:focus-visible, .cuenta-banner-acciones button:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 3px;
+}
+@media (max-width: 52rem) {
+  .cuenta-banner-contenido { align-items: stretch; flex-direction: column; gap: .8rem; }
+  .cuenta-banner-acciones { justify-content: flex-start; }
+}
+@media (max-width: 34rem) {
+  .cuenta-banner { padding: .85rem 1rem; }
+  .cuenta-banner-acciones { display: grid; grid-template-columns: 1fr 1fr; }
+  .cuenta-banner-acciones a, .cuenta-banner-acciones button { width: 100%; min-height: 2.9rem; }
+  .cuenta-banner-acciones .cuenta-banner-crear { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cuenta-banner, .cuenta-banner * { scroll-behavior: auto !important; }
+}
