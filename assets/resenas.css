@@ -1,0 +1,52 @@
+/* Reseñas de Cosechador: lectura pública y aportes accesibles. */
+.acciones-descarga { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.boton-secundario { background: var(--tarjeta); color: var(--tinta); border: 2px solid var(--acento); }
+.boton-secundario:hover { background: var(--acento); color: var(--fondo); }
+.resumen-opiniones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 1fr); gap: 1.5rem; align-items: center; margin: 2rem 0 2.5rem; padding: clamp(1rem, 4vw, 1.75rem); background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 1rem; }
+.resumen-opiniones .etiqueta { color: var(--acento); font-weight: 700; }
+.resumen-opiniones h2 { margin: 0.25rem 0 0.75rem; font-size: clamp(1.4rem, 4vw, 2rem); }
+.resenas-resumen { margin: 0.5rem 0; font-size: 1.2rem; font-weight: 700; }
+.estrellas-visual { display: inline-block; margin: 0.25rem 0 0.75rem; font-size: 2rem; line-height: 1.1; letter-spacing: 0.08em; color: transparent; background: linear-gradient(90deg, #f5a623 var(--porcentaje-estrellas, 0%), var(--borde) var(--porcentaje-estrellas, 0%)); background-clip: text; -webkit-background-clip: text; }
+.grafico-resenas { margin: 0; padding: 1rem; border-radius: 0.75rem; background: var(--fondo); }
+.grafico-resenas figcaption { margin-bottom: 0.85rem; font-weight: 700; }
+.barras-resenas { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.barras-resenas li { display: grid; grid-template-columns: minmax(5.2rem, 6.4rem) minmax(4rem, 1fr) minmax(5.2rem, max-content); gap: 0.6rem; align-items: center; font-size: 0.9rem; }
+.barras-resenas label { font-weight: 700; }
+.barras-resenas progress { width: 100%; height: 1rem; border: 0; border-radius: 999px; accent-color: var(--acento); background: var(--borde); }
+.barras-resenas progress::-webkit-progress-bar { border-radius: 999px; background: var(--borde); }
+.barras-resenas progress::-webkit-progress-value { border-radius: 999px; background: var(--acento); }
+.barras-resenas progress::-moz-progress-bar { border-radius: 999px; background: var(--acento); }
+.resenas { margin-top: 3rem; padding-top: 1rem; border-top: 2px solid var(--borde); }
+.resenas h2 { margin-top: 1rem; }
+.lista-resenas { display: grid; gap: 1rem; margin: 1rem 0 2rem; }
+.resena { padding: 1.1rem 1.25rem; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 0.75rem; }
+.resena h3 { margin-bottom: 0.25rem; }
+.resena p { margin: 0.5rem 0 0; }
+.resena-fecha { color: var(--suave); font-size: 0.95rem; }
+.resena-editor { margin-top: 2rem; padding: 1.25rem; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 0.9rem; }
+.resena-editor h3 { font-size: 1.35rem; }
+.resena-editor[hidden] { display: none; }
+.resena-editor .cuenta-form { display: grid; gap: 1rem; max-width: 40rem; }
+.resena-editor .cuenta-form label { display: block; margin-bottom: 0.3rem; font-weight: 700; }
+.resena-editor .ayuda-campo { margin: 0.25rem 0 0; color: var(--suave); font-size: 0.95rem; }
+.resena-editor fieldset { margin: 0; padding: 0.8rem 1rem 1rem; border: 1px solid var(--borde); border-radius: 0.5rem; }
+.resena-editor legend { padding: 0 0.35rem; font-weight: 700; }
+.puntuaciones { display: grid; gap: 0.35rem; }
+.puntuaciones label, .resena-editor .puntuaciones label { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.25rem 0; font-weight: 400; }
+.puntuaciones input { width: 1.25rem; min-height: 1.25rem; margin: 0.3rem 0 0; accent-color: var(--acento); }
+.resena-editor textarea { display: block; width: 100%; min-height: 9rem; padding: 0.7rem; border: 2px solid var(--borde); border-radius: 0.45rem; background: var(--fondo); color: var(--tinta); font: inherit; resize: vertical; }
+.resena-editor textarea:focus-visible, .puntuaciones input:focus-visible, .resena-editor button:focus-visible { outline: 4px solid var(--foco); outline-offset: 3px; }
+.resena-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.resena-editor button { min-height: 3rem; padding: 0.65rem 1rem; border: 2px solid transparent; border-radius: 0.55rem; background: var(--boton-fondo); color: var(--boton-texto); font: inherit; font-weight: 700; cursor: pointer; }
+.resena-editor button:hover { background: var(--boton-hover-fondo); color: var(--boton-hover-texto); }
+.resena-editor button:disabled { cursor: wait; opacity: 0.7; }
+.resena-botones .secundario { background: var(--tarjeta); color: var(--tinta); border: 2px solid var(--borde); }
+.resenas-mensaje { margin: 0.75rem 0; padding: 0.75rem 1rem; border: 2px solid var(--acento); border-radius: 0.5rem; background: var(--fondo); }
+.resenas-error { border-color: #b42318; }
+.resenas a:focus-visible, .acciones-descarga a:focus-visible { outline: 4px solid var(--foco); outline-offset: 3px; }
+@media (max-width: 34rem) {
+  .acciones-descarga { align-items: stretch; flex-direction: column; }
+  .acciones-descarga .boton { text-align: center; }
+  .resumen-opiniones { grid-template-columns: 1fr; }
+  .barras-resenas li { grid-template-columns: 5.2rem minmax(3rem, 1fr) minmax(4.8rem, max-content); gap: 0.45rem; font-size: 0.82rem; }
+}

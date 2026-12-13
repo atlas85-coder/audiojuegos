@@ -12,6 +12,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
   <title>COSECHADOR DE HÉROES · Windows e Android · Atlas Software</title><meta name="description" content="Cosechador de Héroes, jogo de gerenciamento de masmorras para Windows e Android.">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/estilo.css">
+  <link rel="stylesheet" href="../../assets/cuenta-banner.css">
 </head>
 <body><a class="saltar" href="#contenido">Pular para o conteúdo</a><div class="pagina">
   <header class="cabecera marca-juego">
@@ -43,4 +44,5 @@
     .then(function (releases) { var total = 0; releases.forEach(function (rel) { (rel.assets || []).forEach(function (a) { if (/cosechador/i.test(a.name)) total += a.download_count || 0; }); }); num.textContent = new Intl.NumberFormat('pt-BR').format(total); el.hidden = false; })
     .catch(function () {});
 })();
-</script></body></html>
+</script>  <script type="module" src="../../assets/cuenta-banner.js"></script>
+</body></html>
