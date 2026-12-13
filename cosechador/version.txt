@@ -1,1 +1,15 @@
-1.1.0
+# Archivo de versión de Cosechador de Héroes para el sitio audiojuegos.
+# Súbelo como cosechador/version.txt. Para publicar una actualización:
+# 1. Sube juego.dat y cosechador_de_heroes.exe nuevos a la carpeta cosechador/.
+# 2. Cambia version por la nueva (por ejemplo 1.2.0).
+# 3. Pon obligatoria=si solo si nadie debe seguir jugando con la anterior;
+#    en ese caso al iniciar solo aparecerá "Actualizar", sin decir que es
+#    obligatoria. Con obligatoria=no aparecerán "Actualizar" y "Más tarde".
+# url es la carpeta de Windows donde viven juego.dat y el exe. Si los archivos
+# están en otro sitio, también puedes usar url_pack= y url_exe= directos.
+# url_android es opcional: enlace directo al APK nuevo; en Android el juego
+# lo copia para pegarlo en el navegador. Déjalo vacío si aún no hay APK.
+version=1.2.0
+obligatoria=no
+url=https://raw.githubusercontent.com/atlas85-coder/audiojuegos/main/cosechador/
+url_android=https://raw.githubusercontent.com/atlas85-coder/audiojuegos/main/cosechador/android/Cosechador-de-Heroes-Android.apk
