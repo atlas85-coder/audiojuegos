@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 
-const SUPABASE_URL = 'https://qoeduyelasnlqaqrhcpf.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_AhZ9wdYSoT2IEL-6LrdfaQ_AB2z40zU';
+const SUPABASE_URL = 'https://ilzdgjecfiajxnftpiws.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_JIrPSDwByDLPZmz3lDw02Q_m_aNrV7F';
 const ADMIN_REDIRECT_URL = 'https://atlas85-coder.github.io/audiojuegos/es/admin/';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
@@ -55,7 +55,7 @@ async function checkAdminSession(session) {
   if (verifiedUserId === session.user.id) return;
 
   message(loginFeedback, 'Verificando permisos…');
-  const { data: allowed, error } = await supabase.rpc('is_cosechador_ticket_admin');
+  const { data: allowed, error } = await supabase.rpc('is_atlas_ticket_admin');
   if (error || allowed !== true) {
     await supabase.auth.signOut();
     showLogin('Esta cuenta no está autorizada para administrar los reportes.');
@@ -78,7 +78,7 @@ $('form-acceso').addEventListener('submit', async (event) => {
   message(loginFeedback, 'Enviando el enlace de acceso…');
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: ADMIN_REDIRECT_URL, shouldCreateUser: true },
+    options: { emailRedirectTo: ADMIN_REDIRECT_URL, shouldCreateUser: false },
   });
   button.disabled = false;
   if (error) {
@@ -111,7 +111,7 @@ document.querySelectorAll('[data-filtro]').forEach((button) => {
 async function loadTickets() {
   message(panelFeedback, 'Cargando reportes…');
   const { data, error } = await supabase
-    .from('tickets')
+    .from('cosechador_tickets')
     .select('id, usuario_id, nombre_usuario, titulo, descripcion, version_juego, estado, creado_en')
     .order('creado_en', { ascending: false });
 
@@ -183,7 +183,7 @@ async function openTicket(ticketId) {
   ticketDetail.replaceChildren(node('p', 'admin-mensaje', 'Cargando conversación…'));
 
   const { data: replies, error } = await supabase
-    .from('ticket_respuestas')
+    .from('cosechador_ticket_respuestas')
     .select('id, ticket_id, usuario_id, nombre_usuario, texto, creado_en')
     .eq('ticket_id', ticket.id)
     .order('creado_en', { ascending: true });
@@ -216,7 +216,7 @@ function renderTicketDetails(ticket, replies) {
   stateForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     saveState.disabled = true;
-    const { error } = await supabase.from('tickets').update({ estado: stateSelect.value }).eq('id', ticket.id);
+    const { error } = await supabase.from('cosechador_tickets').update({ estado: stateSelect.value }).eq('id', ticket.id);
     saveState.disabled = false;
     if (error) {
       message(panelFeedback, 'No se pudo actualizar el estado. Inténtalo de nuevo.', true);
@@ -256,7 +256,7 @@ function renderTicketDetails(ticket, replies) {
     if (!text) return;
     send.disabled = true;
     message(panelFeedback, 'Enviando respuesta…');
-    const { error } = await supabase.from('ticket_respuestas').insert({
+    const { error } = await supabase.from('cosechador_ticket_respuestas').insert({
       ticket_id: ticket.id,
       usuario_id: signedInUser.id,
       nombre_usuario: 'Administración',
