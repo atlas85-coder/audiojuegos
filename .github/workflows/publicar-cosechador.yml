@@ -57,6 +57,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: v1.2.0
         run: |
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "La release $RELEASE_TAG ya existe y los archivos ya se publicaron."
+            exit 0
+          fi
           gh release create "$RELEASE_TAG" \
             cosechador-de-heroes-1.2.0-windows.zip \
             cosechador-de-heroes-1.2.0-android.apk \
