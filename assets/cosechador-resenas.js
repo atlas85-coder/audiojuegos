@@ -9,8 +9,6 @@ window.audiojuegosSupabase = supabase;
 
 const $ = (selector) => document.querySelector(selector);
 const list = $('#lista-resenas');
-const summary = $('#resenas-resumen');
-const starDisplay = $('#resenas-estrellas');
 const listError = $('#error-lista-resenas');
 const form = $('#form-resena');
 const formStatus = $('#estado-resena');
@@ -70,35 +68,9 @@ function ratingWords(value) {
   return `${value} ${value === 1 ? 'estrella' : 'estrellas'}`;
 }
 
-function updateRatingGraphic(reviews) {
-  const total = reviews.length;
-  const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-  reviews.forEach((review) => { counts[Number(review.puntuacion)] += 1; });
-
-  for (let stars = 1; stars <= 5; stars += 1) {
-    const bar = $(`#barra-${stars}`);
-    const count = $(`#cuenta-${stars}`);
-    bar.max = Math.max(total, 1);
-    bar.value = counts[stars];
-    count.textContent = `${counts[stars]} ${counts[stars] === 1 ? 'opinión' : 'opiniones'}`;
-  }
-
-  if (total === 0) {
-    summary.textContent = 'Aún no hay opiniones. Puedes ser la primera persona en dejar una.';
-    starDisplay.style.setProperty('--porcentaje-estrellas', '0%');
-    return;
-  }
-
-  const average = reviews.reduce((sum, review) => sum + Number(review.puntuacion), 0) / total;
-  const formattedAverage = average.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  summary.textContent = `${formattedAverage} de 5 estrellas, según ${total} ${total === 1 ? 'opinión' : 'opiniones'}.`;
-  starDisplay.style.setProperty('--porcentaje-estrellas', `${average / 5 * 100}%`);
-}
-
 function renderReviews(reviews) {
   list.replaceChildren();
   const total = reviews.length;
-  updateRatingGraphic(reviews);
   if (total === 0) {
     const empty = document.createElement('p');
     empty.textContent = 'Todavía no hay reseñas. Puedes ser la primera persona en contar qué te pareció el juego.';
@@ -142,7 +114,6 @@ async function loadReviews() {
     listError.textContent = 'No pudimos cargar las reseñas. Inténtalo de nuevo más tarde.';
     listError.hidden = false;
     list.replaceChildren();
-    summary.textContent = 'No se pudo cargar la valoración ahora.';
     return;
   }
   renderReviews(data || []);

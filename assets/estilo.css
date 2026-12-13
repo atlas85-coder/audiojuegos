@@ -161,6 +161,9 @@ p { margin: 0 0 1rem; }
   border: 2px solid transparent;
 }
 .boton:hover { background: var(--boton-hover-fondo); color: var(--boton-hover-texto); }
+.boton-secundario { background: var(--tarjeta); color: var(--tinta); border: 2px solid var(--acento); }
+.boton-secundario:hover { background: var(--acento); color: var(--fondo); }
+.review-cta { margin: 1rem 0 0 !important; }
 
 a:focus-visible, .boton:focus-visible, summary:focus-visible {
   outline: 4px solid var(--foco);
@@ -192,7 +195,24 @@ a { color: var(--acento); }
 .senales strong, .senales span { display: block; }
 .senales strong { color: var(--acento); }
 
-/* Verificación */
+/* Verificación de descargas, plegada hasta que la persona la abra */
+.verificacion {
+  margin-top: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.75rem;
+  background: var(--tarjeta);
+}
+.verificacion summary {
+  padding: 0.85rem 1rem;
+  color: var(--acento);
+  font-weight: 700;
+  cursor: pointer;
+}
+.verificacion[open] summary { border-bottom: 1px solid var(--borde); }
+.verificacion .tabla-datos { padding: 0 1rem 1rem; }
+.contador-plataforma { margin-top: 0.5rem !important; font-size: 0.95rem !important; }
+
+/* Tabla de verificación */
 .tabla-datos { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
