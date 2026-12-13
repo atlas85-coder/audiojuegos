@@ -26,23 +26,14 @@
     </section>
     <section aria-labelledby="descargar"><h2 id="descargar">Baixar</h2><p>Versão 1.2.0, disponível para Windows e Android.</p>
       <ul class="descargas">
-        <li class="descarga"><h3>Cosechador de Héroes para Windows</h3><p>Versão 1.2.0. Arquivo ZIP, 19,7 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.2.0/cosechador-de-heroes-1.2.0-windows.zip">Baixar Cosechador de Héroes 1.2.0 para Windows</a></li>
-        <li class="descarga"><h3>Cosechador de Héroes para Android</h3><p>Versão 1.2.0. Arquivo APK, 25,6 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.2.0/cosechador-de-heroes-1.2.0-android.apk">Baixar Cosechador de Héroes 1.2.0 para Android</a></li>
+        <li class="descarga"><h3>Cosechador de Héroes para Windows</h3><p>Versão 1.2.0. Arquivo ZIP, 19,7 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.2.0/cosechador-de-heroes-1.2.0-windows.zip">Baixar Cosechador de Héroes 1.2.0 para Windows</a><p class="contador-plataforma" id="contador-windows" hidden>Downloads desta versão para Windows: <strong id="contador-windows-numero"></strong></p></li>
+        <li class="descarga"><h3>Cosechador de Héroes para Android</h3><p>Versão 1.2.0. Arquivo APK, 25,6 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/v1.2.0/cosechador-de-heroes-1.2.0-android.apk">Baixar Cosechador de Héroes 1.2.0 para Android</a><p class="contador-plataforma" id="contador-android" hidden>Downloads desta versão para Android: <strong id="contador-android-numero"></strong></p></li>
       </ul>
-      <p id="contador-descargas" hidden>Baixado <strong id="contador-numero"></strong> vezes no total.</p>
-      <h3>Verificação</h3><div class="tabla-datos"><table><caption>Confira se o arquivo foi baixado por completo</caption><tr><th>Arquivo</th><th>Tamanho</th><th>SHA-256</th></tr>
+      <details class="verificacion"><summary>Verificação: tamanhos e SHA-256</summary><div class="tabla-datos"><table><caption>Confira se o arquivo foi baixado por completo</caption><tr><th>Arquivo</th><th>Tamanho</th><th>SHA-256</th></tr>
         <tr><td>cosechador-de-heroes-1.2.0-windows.zip</td><td>19.748.640 bytes (19,7 MB)</td><td class="hash">b6c8b5c9123f2997d060303063b54265e2dd3d5785fef4d1877636391e2ce72a</td></tr>
         <tr><td>cosechador-de-heroes-1.2.0-android.apk</td><td>25.613.569 bytes (25,6 MB)</td><td class="hash">5c877391d55cbbd349c89722c1f105e037acfc6898df869a2578dacc7139e98a</td></tr>
-      </table></div>
+      </table></div></details>
     </section>
   </main>
-</div><script src="../../assets/idioma.js?v=2" defer></script><script>
-(function () {
-  var el = document.getElementById('contador-descargas'); var num = document.getElementById('contador-numero');
-  fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
-    .then(function (r) { if (!r.ok) throw new Error('API'); return r.json(); })
-    .then(function (releases) { var total = 0; releases.forEach(function (rel) { (rel.assets || []).forEach(function (a) { if (/cosechador/i.test(a.name)) total += a.download_count || 0; }); }); num.textContent = new Intl.NumberFormat('pt-BR').format(total); el.hidden = false; })
-    .catch(function () {});
-})();
-</script>  <script type="module" src="../../assets/cuenta-banner.js"></script>
+</div><script src="../../assets/idioma.js?v=2" defer></script><script src="../../assets/contador-descargas.js?v=1" data-version="1.2.0" data-locale="pt-BR" defer></script>  <script type="module" src="../../assets/cuenta-banner.js"></script>
 </body></html>
