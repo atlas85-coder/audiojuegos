@@ -5,6 +5,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_JIrPSDwByDLPZmz3lDw02Q_m_aNrV7F';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { detectSessionInUrl: true, flowType: 'pkce' }
 });
+window.audiojuegosSupabase = supabase;
 
 const $ = (selector) => document.querySelector(selector);
 const form = $('form[data-form]');

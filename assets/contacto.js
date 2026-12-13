@@ -4,6 +4,7 @@ const supabase = createClient(
   'https://ilzdgjecfiajxnftpiws.supabase.co',
   'sb_publishable_JIrPSDwByDLPZmz3lDw02Q_m_aNrV7F'
 );
+window.audiojuegosSupabase = supabase;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const accessSection = $('#contacto-acceso');
