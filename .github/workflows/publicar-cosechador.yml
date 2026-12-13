@@ -54,21 +54,28 @@ jobs:
           PY
           sha256sum cosechador-de-heroes-1.2.1-windows.zip cosechador-de-heroes-1.2.1-android.apk cosechador-de-heroes-1.2.1-actualizacion.zip version.txt > SHA256SUMS.txt
 
-      - name: Crear release de GitHub
+      - name: Crear o completar la release de GitHub
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: v1.2.1
         run: |
+          set -euo pipefail
+          files=(
+            cosechador-de-heroes-1.2.1-windows.zip
+            cosechador-de-heroes-1.2.1-android.apk
+            cosechador-de-heroes-1.2.1-actualizacion.zip
+            version.txt
+            SHA256SUMS.txt
+          )
+          title="Cosechador de Héroes 1.2.1 para Windows y Android"
+          notes=$'Versión 1.2.1 de Cosechador de Héroes.\n\nIncluye los archivos de descarga para Windows y Android, el paquete de actualización de Windows y version.txt con la versión 1.2.1. Los hashes SHA-256 están publicados en SHA256SUMS.txt y en la página de descarga.'
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "La release $RELEASE_TAG ya existe y los archivos ya se publicaron."
-            exit 0
+            # A draft may already exist without assets; upload the complete, verified set.
+            gh release upload "$RELEASE_TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --title "$title" --notes "$notes"
+          else
+            gh release create "$RELEASE_TAG" "${files[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$title" \
+              --notes "$notes"
           fi
-          gh release create "$RELEASE_TAG" \
-            cosechador-de-heroes-1.2.1-windows.zip \
-            cosechador-de-heroes-1.2.1-android.apk \
-            cosechador-de-heroes-1.2.1-actualizacion.zip \
-            version.txt \
-            SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Cosechador de Héroes 1.2.1 para Windows y Android" \
-            --notes $'Versión 1.2.1 de Cosechador de Héroes.\n\nIncluye los archivos de descarga para Windows y Android, el paquete de actualización de Windows y version.txt con la versión 1.2.1. Los hashes SHA-256 están publicados en SHA256SUMS.txt y en la página de descarga.'
