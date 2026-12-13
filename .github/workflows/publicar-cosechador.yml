@@ -1,9 +1,9 @@
-name: Publicar Cosechador de Héroes 1.2.0
+name: Publicar Cosechador de Héroes 1.2.1
 
 on:
   push:
     tags:
-      - v1.2.0
+      - v1.2.1
   workflow_dispatch:
 
 permissions:
@@ -16,31 +16,33 @@ jobs:
       - name: Obtener los archivos de la versión
         uses: actions/checkout@v4
         with:
-          ref: v1.2.0
+          ref: v1.2.1
 
       - name: Preparar archivos de release
         run: |
           set -euo pipefail
-          cp cosechador/releases/cosechador-de-heroes-1.2.0-windows.zip cosechador-de-heroes-1.2.0-windows.zip
-          cp cosechador/android/Cosechador-de-Heroes-Android.apk cosechador-de-heroes-1.2.0-android.apk
-          ls -lh cosechador-de-heroes-1.2.0-windows.zip cosechador-de-heroes-1.2.0-android.apk
+          cp cosechador/releases/cosechador-de-heroes-1.2.1-windows.zip cosechador-de-heroes-1.2.1-windows.zip
+          cp cosechador/android/Cosechador-de-Heroes-Android.apk cosechador-de-heroes-1.2.1-android.apk
+          cp cosechador/releases/cosechador-de-heroes-1.2.1-actualizacion.zip cosechador-de-heroes-1.2.1-actualizacion.zip
+          cp cosechador/version.txt version.txt
+          ls -lh cosechador-de-heroes-1.2.1-windows.zip cosechador-de-heroes-1.2.1-android.apk cosechador-de-heroes-1.2.1-actualizacion.zip version.txt
 
-      - name: Preparar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-
-      - name: Verificar tamaños y SHA-256
+      - name: Verificar versiones, tamaños y SHA-256
         run: |
           set -euo pipefail
-          test "$(stat -c '%s' cosechador-de-heroes-1.2.0-windows.zip)" = '19748640'
-          test "$(stat -c '%s' cosechador-de-heroes-1.2.0-android.apk)" = '25613569'
-          echo 'b6c8b5c9123f2997d060303063b54265e2dd3d5785fef4d1877636391e2ce72b  cosechador-de-heroes-1.2.0-windows.zip' | sha256sum --check --strict
-          echo '5c877391d55cbbd349c89722c1f105e037acfc6898df869a2578dacc7139e98a  cosechador-de-heroes-1.2.0-android.apk' | sha256sum --check --strict
+          test "$(cat version.txt)" = '1.2.1'
+          test "$(stat -c '%s' cosechador-de-heroes-1.2.1-windows.zip)" = '19728579'
+          test "$(stat -c '%s' cosechador-de-heroes-1.2.1-android.apk)" = '25617665'
+          test "$(stat -c '%s' cosechador-de-heroes-1.2.1-actualizacion.zip)" = '19728835'
+          test "$(stat -c '%s' version.txt)" = '6'
+          echo 'f2b842ea8a5eabb63cac6d544a7bef2c5bc7ca9b0ef6586adb2d7149ea89a40e  cosechador-de-heroes-1.2.1-windows.zip' | sha256sum --check --strict
+          echo '188a8fa1cc5e200162723d005af415b2e3d3b3f12626edad90bee72f67fdf21b  cosechador-de-heroes-1.2.1-android.apk' | sha256sum --check --strict
+          echo '3231bdd1de9c3e33abd6725ab0f479d956ab4abb98354ae10f3d1cacf8abe36e  cosechador-de-heroes-1.2.1-actualizacion.zip' | sha256sum --check --strict
+          echo '6cf4e084b47f33c9b02ef79279d157833868f8f70514169a768be353ee328fea  version.txt' | sha256sum --check --strict
 
       - name: Validar integridad de los paquetes
         run: |
-          python - cosechador-de-heroes-1.2.0-windows.zip cosechador-de-heroes-1.2.0-android.apk <<'PY'
+          python - cosechador-de-heroes-1.2.1-windows.zip cosechador-de-heroes-1.2.1-android.apk cosechador-de-heroes-1.2.1-actualizacion.zip <<'PY'
           from zipfile import ZipFile
           import sys
           for path in sys.argv[1:]:
@@ -48,23 +50,32 @@ jobs:
                   bad = archive.testzip()
               if bad is not None:
                   raise SystemExit(f"Archivo ZIP dañado: {path}: {bad}")
-              print(f"Archivo ZIP correcto: {path}")
+              print(f"Archivo correcto: {path}")
           PY
-          sha256sum cosechador-de-heroes-1.2.0-windows.zip cosechador-de-heroes-1.2.0-android.apk > SHA256SUMS.txt
+          sha256sum cosechador-de-heroes-1.2.1-windows.zip cosechador-de-heroes-1.2.1-android.apk cosechador-de-heroes-1.2.1-actualizacion.zip version.txt > SHA256SUMS.txt
 
-      - name: Crear release de GitHub
+      - name: Crear o completar la release de GitHub
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: v1.2.0
+          RELEASE_TAG: v1.2.1
         run: |
+          set -euo pipefail
+          files=(
+            cosechador-de-heroes-1.2.1-windows.zip
+            cosechador-de-heroes-1.2.1-android.apk
+            cosechador-de-heroes-1.2.1-actualizacion.zip
+            version.txt
+            SHA256SUMS.txt
+          )
+          title="Cosechador de Héroes 1.2.1 para Windows y Android"
+          notes=$'Versión 1.2.1 de Cosechador de Héroes.\n\nIncluye los archivos de descarga para Windows y Android, el paquete de actualización de Windows y version.txt con la versión 1.2.1. Los hashes SHA-256 están publicados en SHA256SUMS.txt y en la página de descarga.'
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "La release $RELEASE_TAG ya existe y los archivos ya se publicaron."
-            exit 0
+            # A draft may already exist without assets; upload the complete, verified set.
+            gh release upload "$RELEASE_TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --title "$title" --notes "$notes"
+          else
+            gh release create "$RELEASE_TAG" "${files[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$title" \
+              --notes "$notes"
           fi
-          gh release create "$RELEASE_TAG" \
-            cosechador-de-heroes-1.2.0-windows.zip \
-            cosechador-de-heroes-1.2.0-android.apk \
-            SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Cosechador de Héroes 1.2.0 para Windows y Android" \
-            --notes $'Versión 1.2.0 de Cosechador de Héroes.\n\nIncluye la descarga para Windows (ZIP) y Android (APK). Los hashes SHA-256 están publicados en SHA256SUMS.txt y también en la página de descarga.'
