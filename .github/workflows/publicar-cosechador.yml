@@ -25,6 +25,11 @@ jobs:
           cp cosechador/android/Cosechador-de-Heroes-Android.apk cosechador-de-heroes-1.2.0-android.apk
           ls -lh cosechador-de-heroes-1.2.0-windows.zip cosechador-de-heroes-1.2.0-android.apk
 
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
       - name: Verificar tamaños y SHA-256
         run: |
           set -euo pipefail
