@@ -1,0 +1,103 @@
+name: Publicar Milésima 1.0.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener archivos
+        uses: actions/checkout@v4
+
+      - name: Validar archivos y preparar SHA-256
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          files = {
+              'milesima/releases/Milesima-Windows.zip': 'bf6a13320df57d10bbaf182f6d0dee07d54578e33c5238084e37b3a6074fce1d',
+              'milesima/releases/Milesima-Android.apk': '95699c062caf18b6afb1ed32add1c8c54e08a3ddc6d706aa2856462353dab9b8',
+              'supabase/migrations/20261214233708_milesima_resenas.sql': 'c0d5f3674cc9539587c2da4bcbedcc97a2127cba443591e3fb7091e186bd07af',
+              'supabase/migrations/20261214233715_milesima_tickets.sql': '7e0a6c47b76a6addf19c66a22f8b57eb473c6d1542cdf111273558050eef4250',
+          }
+          for name, expected in files.items():
+              data = Path(name).read_bytes()
+              actual = sha256(data).hexdigest()
+              if actual != expected:
+                  raise SystemExit(f'SHA-256 incorrecto para {name}: {actual}')
+              print(f'SHA-256 correcto: {name}')
+          for name in ('milesima/releases/Milesima-Windows.zip', 'milesima/releases/Milesima-Android.apk'):
+              with ZipFile(name) as archive:
+                  bad = archive.testzip()
+              if bad is not None:
+                  raise SystemExit(f'Archivo ZIP/APK dañado: {name}: {bad}')
+              print(f'Integridad correcta: {name}')
+          PY
+          mkdir -p release-assets
+          cp milesima/releases/Milesima-Windows.zip release-assets/Milesima-Windows.zip
+          cp milesima/releases/Milesima-Android.apk release-assets/Milesima-Android.apk
+          cp supabase/migrations/20261214233708_milesima_resenas.sql release-assets/milesima-resenas.sql
+          cp supabase/migrations/20261214233715_milesima_tickets.sql release-assets/milesima-tickets.sql
+          (
+            cd release-assets
+            sha256sum \
+              Milesima-Windows.zip \
+              Milesima-Android.apk \
+              milesima-resenas.sql \
+              milesima-tickets.sql > SHA256SUMS.txt
+          )
+
+      - name: Crear o completar la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: milesima-v1.0.0
+        run: |
+          set -euo pipefail
+          files=(
+            release-assets/Milesima-Windows.zip
+            release-assets/Milesima-Android.apk
+            release-assets/milesima-resenas.sql
+            release-assets/milesima-tickets.sql
+            release-assets/SHA256SUMS.txt
+          )
+          title="Milésima 1.0.0"
+          notes="$(cat <<'NOTES'
+          Llegó la versión 1.0.0 de Milésima, para Windows y Android.
+
+          Estás en el centro de una sala y las pistolas disparan desde las paredes. Escucha cada disparo, esquiva en el momento justo y carga el tiempo bala para moverte con calma cuando todo se pone rápido. La campaña tiene 12 capítulos, y también hay modo infinito, sala libre para practicar y reto diario.
+
+          Puedes iniciar sesión con tu cuenta Atlas Software para subir tu puntaje al ranking, ver los mejores puntajes de la campaña y del reto diario, y reportar errores desde el juego leyendo las respuestas del desarrollador. La cuenta es opcional: el juego funciona igual sin ella. Por ahora el juego está solo en español.
+
+          Controles en Windows:
+          - Flechas o A, D, S, W: esquivar.
+          - En las esquinas, mantén las dos flechas que te alejan de esa esquina a la vez.
+          - Espacio: activar el tiempo bala cuando el poder esté lleno.
+          - Enter: contragolpe, cuando esté desbloqueado.
+          - Tab: escuchar porcentaje, combo y poder.
+          - P o Escape: pausa.
+          - F1: controles con el juego en pausa.
+
+          En Android se juega con deslizamientos en la pantalla, incluido el deslizamiento diagonal para las esquinas, y con vibración al recibir un golpe y al aviso de cada bala.
+
+          Se recomienda jugar con audífonos estéreo.
+
+          Los hashes SHA-256 de los archivos están en SHA256SUMS.txt.
+          NOTES
+          )"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --title "$title" --notes "$notes"
+          else
+            gh release create "$RELEASE_TAG" "${files[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target main \
+              --title "$title" \
+              --notes "$notes"
+          fi
