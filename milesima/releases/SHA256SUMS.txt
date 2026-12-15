@@ -1,0 +1,2 @@
+eebea208f6bdd3a36f28bf95e09f6394823c2f013311fae3dc273a45e28e8acd  Milesima-Windows.zip
+ca36f31facf8bf1d6fd24e5f6903ccb3b8c9375dd9c2739fbafd3502739f4187  Milesima-Android.apk
