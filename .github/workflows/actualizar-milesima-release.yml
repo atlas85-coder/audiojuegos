@@ -8,6 +8,7 @@ on:
       - milesima/releases/Milesima-Windows.zip
       - milesima/releases/Milesima-Android.apk
       - milesima/releases/SHA256SUMS.txt
+      - .github/workflows/actualizar-milesima-release.yml
 
 permissions:
   contents: write
@@ -77,3 +78,57 @@ jobs:
             release-assets/Milesima-Android.apk \
             release-assets/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Descargar y verificar los assets publicados
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: milesima-v1.0.0
+        run: |
+          set -euo pipefail
+          mkdir -p published-release
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'Milesima-Windows.zip' \
+            --pattern 'Milesima-Android.apk' \
+            --pattern 'SHA256SUMS.txt' \
+            --dir published-release
+          (
+            cd published-release
+            sha256sum --check SHA256SUMS.txt
+          )
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from zipfile import ZipFile
+          import re
+
+          expected = {
+              'Milesima-Windows.zip': (4740413, 'eebea208f6bdd3a36f28bf95e09f6394823c2f013311fae3dc273a45e28e8acd'),
+              'Milesima-Android.apk': (10637608, 'ca36f31facf8bf1d6fd24e5f6903ccb3b8c9375dd9c2739fbafd3502739f4187'),
+          }
+          root = Path('published-release')
+          for name, (size, checksum) in expected.items():
+              data = (root / name).read_bytes()
+              actual = sha256(data).hexdigest()
+              if len(data) != size or actual != checksum:
+                  raise SystemExit(f'Asset publicado incorrecto {name}: {len(data)} bytes, {actual}')
+              print(f'Asset publicado OK: {name} — {len(data)} bytes — SHA-256 {actual}')
+          with ZipFile(root / 'Milesima-Windows.zip') as archive:
+              names = [item for item in archive.namelist() if not item.endswith('/')]
+              bad = archive.testzip()
+          if bad:
+              raise SystemExit(f'ZIP publicado dañado: {bad}')
+          unexpected = [item for item in names if item != 'milesima.exe' and not item.startswith('assets/audio/')]
+          if 'milesima.exe' not in names or not any(item.startswith('assets/audio/') for item in names) or unexpected:
+              raise SystemExit(f'Contenido inesperado en ZIP publicado: {unexpected}')
+          if any(re.search(r'(^|/)(readme[^/]*|docs?)(/|$)', item, re.I) or '/lib/' in item for item in names):
+              raise SystemExit('ZIP publicado incluye README/docs/lib')
+          print('Contenido ZIP publicado:')
+          for item in names:
+              print(item)
+          with ZipFile(root / 'Milesima-Android.apk') as archive:
+              names = archive.namelist()
+              bad = archive.testzip()
+          if bad or any(re.search(r'(^|/)(readme[^/]*|docs?)(/|$)', item, re.I) for item in names):
+              raise SystemExit('APK publicado dañado o con README/docs')
+          print('APK publicado íntegro y sin README/docs')
+          PY
