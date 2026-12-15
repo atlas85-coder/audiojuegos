@@ -1,0 +1,79 @@
+name: Actualizar assets de Milésima 1.0.0
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - milesima/releases/Milesima-Windows.zip
+      - milesima/releases/Milesima-Android.apk
+      - milesima/releases/SHA256SUMS.txt
+
+permissions:
+  contents: write
+
+jobs:
+  replace-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener archivos
+        uses: actions/checkout@v4
+
+      - name: Validar paquetes limpios y hashes
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from zipfile import ZipFile
+          import re
+
+          expected = {
+              'Milesima-Windows.zip': (4740413, 'eebea208f6bdd3a36f28bf95e09f6394823c2f013311fae3dc273a45e28e8acd'),
+              'Milesima-Android.apk': (10637608, 'ca36f31facf8bf1d6fd24e5f6903ccb3b8c9375dd9c2739fbafd3502739f4187'),
+          }
+          root = Path('milesima/releases')
+          for name, (size, checksum) in expected.items():
+              path = root / name
+              data = path.read_bytes()
+              actual = sha256(data).hexdigest()
+              if len(data) != size or actual != checksum:
+                  raise SystemExit(f'No se reemplazará la release: tamaño/hash incorrecto para {name}: {len(data)} {actual}')
+              with ZipFile(path) as archive:
+                  bad = archive.testzip()
+                  names = [item for item in archive.namelist() if not item.endswith('/')]
+              if bad:
+                  raise SystemExit(f'Paquete dañado {name}: {bad}')
+              if name == 'Milesima-Windows.zip':
+                  if 'milesima.exe' not in names or not any(item.startswith('assets/audio/') for item in names):
+                      raise SystemExit('El ZIP de Windows no contiene milesima.exe y assets/audio')
+                  unexpected = [item for item in names if item != 'milesima.exe' and not item.startswith('assets/audio/')]
+                  if unexpected or any(re.search(r'(^|/)(readme[^/]*|docs?)(/|$)', item, re.I) or '/lib/' in item for item in names):
+                      raise SystemExit(f'El ZIP de Windows contiene archivos no permitidos: {unexpected}')
+              else:
+                  if any(re.search(r'(^|/)(readme[^/]*|docs?)(/|$)', item, re.I) for item in names):
+                      raise SystemExit('El APK contiene README/docs')
+              print(f'Validado {name}: {len(data)} bytes, SHA-256 {actual}')
+          PY
+          (
+            cd milesima/releases
+            sha256sum --check SHA256SUMS.txt
+          )
+
+      - name: Reemplazar solo los tres assets indicados
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: milesima-v1.0.0
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json tagName,isDraft \
+            --jq 'select(.tagName == "milesima-v1.0.0" and .isDraft == false) | .tagName' | grep -Fx "$RELEASE_TAG"
+          mkdir -p release-assets
+          cp milesima/releases/Milesima-Windows.zip release-assets/Milesima-Windows.zip
+          cp milesima/releases/Milesima-Android.apk release-assets/Milesima-Android.apk
+          cp milesima/releases/SHA256SUMS.txt release-assets/SHA256SUMS.txt
+          gh release upload "$RELEASE_TAG" \
+            release-assets/Milesima-Windows.zip \
+            release-assets/Milesima-Android.apk \
+            release-assets/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --clobber
