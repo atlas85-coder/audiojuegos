@@ -1,10 +1,5 @@
-# Milésima: archivo de versión que lee el actualizador del juego.
-# Va en el repo audiojuegos, carpeta milesima/version.txt, cuando Saul
-# autorice publicar la página. Para una actualización nueva se cambia
-# version=, obligatoria=si|no y la lista de archivo= que haya que bajar
-# en Windows desde la carpeta url= (exe y sonidos que cambien).
-version=1.0.0
+version=1.0.1
 obligatoria=no
 url=https://raw.githubusercontent.com/atlas85-coder/audiojuegos/main/milesima/windows/
-url_android=https://github.com/atlas85-coder/audiojuegos/releases/download/milesima-v1.0.0/Milesima-Android.apk
+url_android=https://github.com/atlas85-coder/audiojuegos/releases/download/milesima-v1.0.1/Milesima-Android.apk
 archivo=milesima.exe
