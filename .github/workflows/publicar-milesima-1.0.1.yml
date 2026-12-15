@@ -1,0 +1,120 @@
+name: Publicar assets de Milésima 1.0.1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - milesima/releases/1.0.1/Milesima-Windows.zip
+      - milesima/releases/1.0.1/Milesima-Android.apk
+      - milesima/releases/1.0.1/SHA256SUMS.txt
+      - milesima/windows/milesima.exe
+      - .github/workflows/publicar-milesima-1.0.1.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener paquetes de la rama principal
+        uses: actions/checkout@v4
+
+      - name: Validar los paquetes y el ejecutable del actualizador
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from zipfile import ZipFile
+          import re
+
+          root = Path('milesima/releases/1.0.1')
+          expected = {
+              'Milesima-Windows.zip': (4749633, '9be3c333fc74e99cd0c76fa829eea459f99efd5582b25992e3b74aa12b029a88'),
+              'Milesima-Android.apk': (10637608, '69294b8cf1c54264c71b8a9f475c5a4bdcfa49d12244e2cc2cf7b00a78dc6aa4'),
+          }
+          for name, (size, digest) in expected.items():
+              data = (root / name).read_bytes()
+              actual = sha256(data).hexdigest()
+              if (len(data), actual) != (size, digest):
+                  raise SystemExit(f'Hash/tamaño incorrecto para {name}: {len(data)} {actual}')
+              with ZipFile(root / name) as archive:
+                  if archive.testzip():
+                      raise SystemExit(f'ZIP/APK dañado: {name}')
+                  entries = archive.namelist()
+                  embedded_exe = archive.read('milesima.exe') if name == 'Milesima-Windows.zip' else None
+              if name == 'Milesima-Windows.zip':
+                  files = [item for item in entries if not item.endswith('/')]
+                  if 'milesima.exe' not in files or any(item != 'milesima.exe' and not item.startswith('assets/audio/') for item in files):
+                      raise SystemExit('Contenido inesperado en el paquete de Windows')
+                  if embedded_exe != Path('milesima/windows/milesima.exe').read_bytes():
+                      raise SystemExit('El EXE de actualización no coincide con el incluido en el ZIP de Windows')
+              elif any(re.search(r'(^|/)(readme[^/]*|docs?)(/|$)', item, re.I) for item in entries):
+                  raise SystemExit('El APK contiene README/docs')
+              print(f'{name}: {len(data)} bytes, SHA-256 {actual}')
+          PY
+          (cd milesima/releases/1.0.1 && sha256sum --check SHA256SUMS.txt)
+
+      - name: Comprobar los metadatos de la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: milesima-v1.0.1
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" > release.json
+          python - <<'PY'
+          import json
+          release = json.load(open('release.json', encoding='utf-8'))
+          assert release['tag_name'] == 'milesima-v1.0.1', release['tag_name']
+          assert release['name'] == 'Milésima 1.0.1', release['name']
+          assert release['draft'] is False, 'La release no es pública'
+          assert release['body'] == 'Corrige el error al buscar actualizaciones en Android y Windows. Quita el botón de créditos.', release['body']
+          print('Release pública, etiqueta, título y notas correctos.')
+          PY
+
+      - name: Publicar los tres assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: milesima-v1.0.1
+        run: |
+          set -euo pipefail
+          gh release upload "$RELEASE_TAG" \
+            milesima/releases/1.0.1/Milesima-Windows.zip \
+            milesima/releases/1.0.1/Milesima-Android.apk \
+            milesima/releases/1.0.1/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Verificar digests publicados y EXE en main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: milesima-v1.0.1
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" > release.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          release = json.load(open('release.json', encoding='utf-8'))
+          assert release['draft'] is False
+          expected = {
+              'Milesima-Windows.zip': (4749633, 'sha256:9be3c333fc74e99cd0c76fa829eea459f99efd5582b25992e3b74aa12b029a88'),
+              'Milesima-Android.apk': (10637608, 'sha256:69294b8cf1c54264c71b8a9f475c5a4bdcfa49d12244e2cc2cf7b00a78dc6aa4'),
+          }
+          assets = {item['name']: item for item in release['assets']}
+          for name, (size, digest) in expected.items():
+              asset = assets.get(name)
+              if not asset:
+                  raise SystemExit(f'Falta el asset {name}')
+              if asset['size'] != size or asset.get('digest') != digest:
+                  raise SystemExit(f'Digest/tamaño publicado incorrecto para {name}: {asset.get("size")} {asset.get("digest")}')
+              print(f'{name}: GitHub reporta {asset["size"]} bytes y {asset["digest"]}')
+          if 'SHA256SUMS.txt' not in assets:
+              raise SystemExit('Falta SHA256SUMS.txt en la release')
+          exe = Path('milesima/windows/milesima.exe')
+          if not exe.is_file():
+              raise SystemExit('No existe milesima/windows/milesima.exe en main')
+          print(f'milesima/windows/milesima.exe presente en main: {exe.stat().st_size} bytes')
+          PY
