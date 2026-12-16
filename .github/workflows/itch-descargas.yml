@@ -16,17 +16,36 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, datetime
-          req = urllib.request.Request(
-              'https://api.itch.io/profile/games',
-              headers={'Authorization': 'Bearer ' + os.environ['ITCH_API_KEY']})
-          with urllib.request.urlopen(req, timeout=30) as r:
-              games = json.load(r).get('games', [])
+          def get(url):
+              req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + os.environ['ITCH_API_KEY']})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+          games = get('https://api.itch.io/profile/games').get('games', [])
           by_id = {g.get('id'): int(g.get('downloads_count') or 0) for g in games}
-          data = {
-              'milesima': by_id.get(5634823, 0),
-              'cosechador': by_id.get(5634859, 0),
-              'actualizado': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-          }
+          ids = {'milesima': 5634823, 'cosechador': 5634859, 'gran_reto': 5635919}
+          data = {}
+          for key, gid in ids.items():
+              total = by_id.get(gid, 0)
+              windows = android = None
+              try:
+                  uploads = get(f'https://api.itch.io/games/{gid}/uploads').get('uploads', [])
+                  if uploads and all('downloads_count' in u for u in uploads):
+                      windows = android = 0
+                      for u in uploads:
+                          name = (u.get('filename') or u.get('display_name') or '').lower()
+                          traits = u.get('traits') or []
+                          count = int(u.get('downloads_count') or 0)
+                          if name.endswith('.apk') or 'p_android' in traits:
+                              android += count
+                          elif name.endswith('.zip') or 'p_windows' in traits:
+                              windows += count
+              except Exception:
+                  pass
+              if windows is None:
+                  data[key] = total
+              else:
+                  data[key] = {'windows': windows, 'android': android, 'total': total}
+          data['actualizado'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
           with open('assets/itch-descargas.json', 'w') as f:
               json.dump(data, f, indent=2)
               f.write('\n')
