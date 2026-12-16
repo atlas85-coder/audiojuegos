@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <script>
+  (function () {
+    var path = window.location.pathname;
+    if (/\/(?:es|en|pt|fr)(?:\/gran-reto)?$/.test(path)) {
+      window.location.replace(path + '/' + window.location.search + window.location.hash);
+    }
+  })();
+  </script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>GRAN RETO · Windows y Android · Atlas Software</title><meta name="description" content="300 preguntas, tres modos y comodines. ¿Cuántas aciertas seguidas?">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/estilo.css"><link rel="stylesheet" href="../../assets/resenas.css">
+  <link rel="stylesheet" href="../../assets/cuenta-banner.css">
+</head>
+<body><a class="saltar" href="#contenido">Saltar al contenido</a><div class="pagina">
+  <header class="cabecera marca-juego">
+    <div class="marca"><img src="../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
+    <div class="selector-idioma"><label for="idioma">Idioma</label><select id="idioma" class="cambiar-idioma" aria-label="Idioma"><option value="es" selected>Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option></select></div>
+  </header>
+  <nav class="volver" aria-label="Idioma"><a href="../">Volver a Audiojuegos</a></nav>
+  <main id="contenido"><p class="etiqueta">En español · Windows y Android</p><h1>GRAN RETO</h1><p class="entrada">Gran Reto es un juego de preguntas y respuestas donde pones a prueba lo que sabes: 300 preguntas de historia, geografía, ciencia, deportes, música, cine, literatura, tecnología, México y naturaleza. Juega en modo Clásico, Contrarreloj o Supervivencia, usa comodines cuando te atores y supera tus récords. Gratis para Windows y Android, en español.</p>
+    <section aria-labelledby="como-jugar"><h2 id="como-jugar">¿Cómo se juega?</h2><p>Escucha la pregunta y elige la respuesta correcta antes de que se acabe el tiempo. En Clásico son diez preguntas; en Contrarreloj, todas las que puedas en dos minutos; en Supervivencia, hasta fallar tres veces.</p>
+      <details class="controles"><summary>Controles</summary><h3>En Windows</h3><ul><li>Flechas arriba y abajo: moverte entre opciones.</li><li>Enter: responder.</li><li>Espacio: escuchar el tiempo que queda.</li><li>R: repetir la pregunta.</li><li>C: usar un comodín.</li><li>F2: leer el mensaje de Atlas Software.</li><li>Escape: abandonar o volver.</li></ul><h3>En Android</h3><ul><li>Deslizar un dedo: moverte entre opciones.</li><li>Toque doble con un dedo: responder.</li><li>Toque triple con un dedo: escuchar el tiempo que queda.</li><li>Toque doble con tres dedos: leer el mensaje de Atlas Software.</li><li>Deslizar dos dedos a la izquierda: abandonar o volver.</li></ul></details>
+    </section>
+    <section aria-labelledby="descargar"><h2 id="descargar">Descarga</h2><p>Versión 0.2.0, disponible para Windows y Android.</p>
+      <ul class="descargas">
+        <li class="descarga"><h3>Gran Reto para Windows</h3><p>Versión 0.2.0. Archivo ZIP, 4.1 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/gran-reto-v0.2.0/Gran-Reto-Windows.zip">Descargar Gran Reto 0.2.0 para Windows</a><p class="contador-plataforma" id="contador-windows" hidden>Descargas totales de Windows: <strong id="contador-windows-numero"></strong></p></li>
+        <li class="descarga"><h3>Gran Reto para Android</h3><p>Versión 0.2.0. Archivo APK, 10.0 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/gran-reto-v0.2.0/Gran-Reto-Android.apk">Descargar Gran Reto 0.2.0 para Android</a><p class="contador-plataforma" id="contador-android" hidden>Descargas totales de Android: <strong id="contador-android-numero"></strong></p><p class="contador-total" id="contador-total" hidden>Descargas totales (web + itch.io): <strong id="contador-total-numero"></strong></p><p class="review-cta"><a class="boton boton-secundario" href="#publicar-resena">Publicar una reseña</a></p></li>
+      </ul>
+      <details class="verificacion"><summary>Verificación: tamaños y SHA-256</summary><div class="tabla-datos"><table><caption>Comprueba que el archivo bajó completo</caption><tr><th>Archivo</th><th>Tamaño</th><th>SHA-256</th></tr>
+        <tr><td>Gran-Reto-Windows.zip</td><td>4,135,936 bytes (4.1 MB)</td><td class="hash">5bcdb238a6d3c97329a4985a17796b11cfc61f7a452324c8d6fe373a62934665</td></tr>
+        <tr><td>Gran-Reto-Android.apk</td><td>10,016,001 bytes (10.0 MB)</td><td class="hash">bf3ca85db1f24ffe8d77b6f97b09d76da4bfd4ed4ad6198346c924401b9777e5</td></tr>
+        </table></div></details>
+    </section>
+    <section id="ver-resenas" class="resenas" aria-labelledby="titulo-resenas">
+      <h2 id="titulo-resenas">Reseñas de Gran Reto</h2>
+      <p>Consulta las reseñas disponibles. Para publicar, necesitas una cuenta de Atlas Software y un nombre de usuario público. Cada cuenta puede dejar una reseña y cambiarla o eliminarla después.</p>
+      <div id="lista-resenas" class="lista-resenas" aria-busy="true"></div>
+      <p id="error-lista-resenas" class="resenas-mensaje resenas-error" role="alert" hidden></p>
+
+      <section id="publicar-resena" class="resena-editor" aria-labelledby="titulo-publicar-resena">
+        <h3 id="titulo-publicar-resena">Publicar una reseña</h3>
+        <p>Tu nombre de usuario y tu comentario serán públicos. No incluyas datos personales.</p>
+        <p id="mensaje-iniciar-sesion" hidden>Para publicar, <a id="enlace-iniciar-sesion" href="../cuenta/iniciar-sesion/">inicia sesión</a> o <a id="enlace-crear-cuenta" href="../cuenta/registro/">crea una cuenta</a>.</p>
+        <p id="mensaje-completar-perfil" hidden>Para publicar, primero elige tu nombre de usuario público en <a href="../cuenta/perfil/">Mi cuenta</a>.</p>
+        <form id="form-resena" class="cuenta-form" novalidate hidden>
+          <p id="error-resena" class="resenas-mensaje resenas-error" role="alert" tabindex="-1" hidden></p>
+          <p id="estado-resena" class="resenas-mensaje" role="status" aria-live="polite" hidden></p>
+          <fieldset aria-describedby="ayuda-puntuacion">
+            <legend>Puntuación (obligatoria)</legend>
+            <p id="ayuda-puntuacion" class="ayuda-campo">Elige una opción del 1, que es la menor puntuación, al 5, que es la mayor.</p>
+            <div class="puntuaciones">
+              <label for="puntuacion-1"><input id="puntuacion-1" type="radio" name="puntuacion" value="1" aria-label="1 estrella" required>1 estrella</label>
+              <label for="puntuacion-2"><input id="puntuacion-2" type="radio" name="puntuacion" value="2" aria-label="2 estrellas">2 estrellas</label>
+              <label for="puntuacion-3"><input id="puntuacion-3" type="radio" name="puntuacion" value="3" aria-label="3 estrellas">3 estrellas</label>
+              <label for="puntuacion-4"><input id="puntuacion-4" type="radio" name="puntuacion" value="4" aria-label="4 estrellas">4 estrellas</label>
+              <label for="puntuacion-5"><input id="puntuacion-5" type="radio" name="puntuacion" value="5" aria-label="5 estrellas">5 estrellas</label>
+            </div>
+          </fieldset>
+          <div>
+            <label for="comentario-resena">Comentario</label>
+            <textarea id="comentario-resena" name="comentario" minlength="10" maxlength="1200" required aria-describedby="ayuda-comentario-resena"></textarea>
+            <p id="ayuda-comentario-resena" class="ayuda-campo">Escribe entre 10 y 1200 caracteres. Tu opinión se mostrará públicamente.</p>
+          </div>
+          <div class="resena-botones">
+            <button id="guardar-resena" type="submit">Publicar reseña</button>
+            <button id="eliminar-resena" class="secundario" type="button" hidden>Eliminar mi reseña</button>
+          </div>
+        </form>
+      </section>
+      <p class="contacto-atajo">¿Necesitas ayuda con el juego? <a href="../contacto/">Escribe al desarrollador</a>.</p>
+    </section>
+  </main>
+</div><script src="../../assets/idioma.js?v=2" defer></script><script src="../../assets/gran-reto-contador-descargas.js" data-locale="es-MX" defer></script><script type="module" src="../../assets/gran-reto-resenas.js"></script>
+  <script type="module" src="../../assets/cuenta-banner.js"></script>
+</body></html>

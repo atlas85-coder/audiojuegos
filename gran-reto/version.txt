@@ -1,0 +1,6 @@
+version=0.2.0
+obligatoria=no
+url=https://raw.githubusercontent.com/atlas85-coder/audiojuegos/main/gran-reto/windows/
+url_android=https://github.com/atlas85-coder/audiojuegos/releases/download/gran-reto-v0.2.0/Gran-Reto-Android.apk
+archivo=gran-reto.exe
+archivo=datos.dat
