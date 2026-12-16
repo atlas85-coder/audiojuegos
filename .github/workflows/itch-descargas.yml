@@ -1,0 +1,40 @@
+name: Descargas de itch.io
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar itch.io y escribir JSON
+        env:
+          ITCH_API_KEY: ${{ secrets.ITCH_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime
+          req = urllib.request.Request(
+              'https://api.itch.io/profile/games',
+              headers={'Authorization': 'Bearer ' + os.environ['ITCH_API_KEY']})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              games = json.load(r).get('games', [])
+          by_id = {g.get('id'): int(g.get('downloads_count') or 0) for g in games}
+          data = {
+              'milesima': by_id.get(5634823, 0),
+              'cosechador': by_id.get(5634859, 0),
+              'actualizado': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          }
+          with open('assets/itch-descargas.json', 'w') as f:
+              json.dump(data, f, indent=2)
+              f.write('\n')
+          PY
+      - name: Guardar si cambió
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/itch-descargas.json
+          git diff --cached --quiet || git commit -m "Actualiza descargas de itch.io"
+          git push
