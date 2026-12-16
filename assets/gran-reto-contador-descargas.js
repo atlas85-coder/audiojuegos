@@ -3,7 +3,26 @@
   if (!script) return;
   var locale = script.dataset.locale || undefined;
   var totals = { windows: 0, android: 0 };
-  var github = fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
+  function show(itch) {
+    if (itch && typeof itch === 'object') {
+      totals.windows += Number(itch.windows) || 0;
+      totals.android += Number(itch.android) || 0;
+    }
+    ['windows', 'android'].forEach(function (platform) {
+      var counter = document.getElementById('contador-' + platform);
+      var number = document.getElementById('contador-' + platform + '-numero');
+      if (counter && number) {
+        number.textContent = new Intl.NumberFormat(locale).format(totals[platform]);
+        counter.hidden = false;
+      }
+    });
+  }
+  var itchUrl = script.src.replace(/[^/]+$/, 'itch-descargas.json');
+  var itchPromise = fetch(itchUrl)
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (data) { return data['gran_reto']; })
+    .catch(function () { return null; });
+  fetch('https://api.github.com/repos/atlas85-coder/audiojuegos/releases?per_page=100')
     .then(function (r) { if (!r.ok) throw new Error('releases'); return r.json(); })
     .then(function (releases) {
       releases.forEach(function (release) {
@@ -14,23 +33,8 @@
           if (name.endsWith('-android.apk')) totals.android += Number(asset.download_count) || 0;
         });
       });
-    });
-  var itch = fetch('../../assets/itch-descargas.json')
-    .then(function (r) { return r.ok ? r.json() : {}; })
-    .then(function (data) { return Number(data.gran_reto) || 0; })
-    .catch(function () { return 0; });
-  Promise.all([github, itch]).then(function (values) {
-    var fmt = new Intl.NumberFormat(locale);
-    [['windows', totals.windows], ['android', totals.android]].forEach(function (item) {
-      var counter = document.getElementById('contador-' + item[0]);
-      var number = document.getElementById('contador-' + item[0] + '-numero');
-      if (counter && number) { number.textContent = fmt.format(item[1]); counter.hidden = false; }
-    });
-    var total = document.getElementById('contador-total');
-    var totalNumber = document.getElementById('contador-total-numero');
-    if (total && totalNumber) {
-      totalNumber.textContent = fmt.format(totals.windows + totals.android + values[1]);
-      total.hidden = false;
-    }
-  }).catch(function () {});
+      return itchPromise;
+    })
+    .then(show)
+    .catch(function () {});
 })();
