@@ -19,13 +19,13 @@
     <div class="marca"><img src="../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
     <div class="selector-idioma"><label for="idioma">Langue</label><select id="idioma" class="cambiar-idioma" aria-label="Langue"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr" selected>Français</option></select></div>
   </header>
-  <nav class="volver" aria-label="Langue"><a href="../">Retour à Audiojuegos</a></nav>
+  <nav class="volver" aria-label="Navigation"><a href="../">Retour à Audiojuegos</a></nav>
   <main id="contenido"><p class="etiqueta">En espagnol pour le moment · Windows et Android</p><h1>MILÉSIMA</h1><p class="entrada">Vous êtes seul au milieu de la salle. Les pistolets se chargent depuis les murs, l'un après l'autre, de plus en plus vite, et chaque balle vient pour vous. Aucun endroit où se cacher : seulement vos réflexes. Esquivez à l'instant exact ou vous tombez. Douze chapitres, un défi quotidien et un classement où chaque millième de seconde compte.</p>
     <p>Attention : le jeu lui-même est pour le moment uniquement en espagnol. Cette page est en français pour découvrir et télécharger le jeu, mais les menus et les voix du jeu sont en espagnol pour l'instant.</p>
     <section aria-labelledby="como-jugar"><h2 id="como-jugar">Comment jouer ?</h2><p>Écoutez d'où vient chaque tir et déplacez-vous avant l'arrivée de la balle. Chaque esquive charge votre pouvoir, et quand il est plein, vous pouvez activer le ralenti : tout bouge calmement pendant quelques secondes pendant que vous décidez de votre prochain pas. Utilisez-le quand la salle devient impossible, car il s'épuise et il faut le recharger en esquivant.</p>
       <details class="controles"><summary>Contrôles</summary><h3>Sous Windows</h3><ul><li>Flèche gauche ou A : pas à gauche pour esquiver.</li><li>Flèche droite ou D : pas à droite pour esquiver.</li><li>Flèche bas ou S : se baisser.</li><li>Flèche haut ou W : sauter.</li><li>Deux flèches à la fois : dans les coins, maintenez les deux flèches qui vous éloignent de ce coin.</li><li>Maintenir la touche : pendant les rafales, maintenez la touche d'esquive ou les deux touches.</li><li>Espace : activer le ralenti quand le pouvoir est plein.</li><li>Entrée : contre-attaque, une fois débloquée.</li><li>Tab : entendre votre pourcentage, votre combo et votre pouvoir.</li><li>P ou Échap : pause.</li><li>F1 : voir les contrôles pendant la pause.</li></ul><h3>Sur Android</h3><ul><li>Balayage à un doigt : esquiver de ce côté, y compris le balayage diagonal pour les coins.</li><li>Toucher à deux doigts : activer le ralenti quand le pouvoir est plein.</li><li>Double toucher à un doigt : contre-attaque, une fois débloquée.</li><li>Toucher à trois doigts : entendre votre pourcentage, votre combo et votre pouvoir.</li><li>Balayage vers le bas à deux doigts : pause.</li><li>Dans les menus, balayage haut ou bas : se déplacer entre les options.</li><li>Dans les menus, double toucher : sélectionner.</li><li>Dans les menus, balayage vers la gauche : revenir.</li><li>Maintenir un doigt une seconde : aide.</li><li>Vibration : avertit de chaque balle et de l'impact quand l'une vous touche.</li></ul><p>Un casque stéréo est recommandé.</p></details>
     </section>
-    <section aria-labelledby="descargar"><h2 id="descargar">Téléchargement</h2><p>Version 1.0.1, disponible pour Windows et Android. Le jeu est pour le moment uniquement en espagnol.</p>
+    <section aria-labelledby="descargar"><h2 id="descargar">Téléchargement</h2><p>Version 1.0.1, disponible pour Windows et Android. Le jeu est pour le moment uniquement en espagnol. Gratuit.</p>
       <ul class="descargas">
         <li class="descarga"><h3>Milésima pour Windows</h3><p>Version 1.0.1. Fichier ZIP, 4.7 Mo.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/milesima-v1.0.1/Milesima-Windows.zip">Télécharger Milésima 1.0.1 pour Windows</a><p class="contador-plataforma" id="contador-windows" hidden>Téléchargements totaux sous Windows : <strong id="contador-windows-numero"></strong></p></li>
         <li class="descarga"><h3>Milésima pour Android</h3><p>Version 1.0.1. Fichier APK, 10.6 Mo.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/milesima-v1.0.1/Milesima-Android.apk">Télécharger Milésima 1.0.1 pour Android</a><p class="contador-plataforma" id="contador-android" hidden>Téléchargements totaux sous Android : <strong id="contador-android-numero"></strong></p><p class="review-cta"><a class="boton boton-secundario" href="#publicar-resena">Publier un avis</a></p></li>
@@ -43,8 +43,8 @@
       <section id="publicar-resena" class="resena-editor" aria-labelledby="titulo-publicar-resena">
         <h3 id="titulo-publicar-resena">Publier un avis</h3>
         <p>Votre nom d'utilisateur et votre commentaire seront publics. N'incluez pas de données personnelles.</p>
-        <p id="mensaje-iniciar-sesion" hidden>Pour publier, <a id="enlace-iniciar-sesion" href="../cuenta/iniciar-sesion/">connectez-vous</a> ou <a id="enlace-crear-cuenta" href="../cuenta/registro/">créez un compte</a>.</p>
-        <p id="mensaje-completar-perfil" hidden>Pour publier, choisissez d'abord votre nom d'utilisateur public dans <a href="../cuenta/perfil/">Mon compte</a>.</p>
+        <p id="mensaje-iniciar-sesion" hidden>Pour publier, <a id="enlace-iniciar-sesion" href="../../es/cuenta/iniciar-sesion/">connectez-vous</a> ou <a id="enlace-crear-cuenta" href="../../es/cuenta/registro/">créez un compte</a>.</p>
+        <p id="mensaje-completar-perfil" hidden>Pour publier, choisissez d'abord votre nom d'utilisateur public dans <a href="../../es/cuenta/perfil/">Mon compte</a>.</p>
         <form id="form-resena" class="cuenta-form" novalidate hidden>
           <p id="error-resena" class="resenas-mensaje resenas-error" role="alert" tabindex="-1" hidden></p>
           <p id="estado-resena" class="resenas-mensaje" role="status" aria-live="polite" hidden></p>
@@ -64,7 +64,7 @@
           </div>
         </form>
       </section>
-      <p class="contacto-atajo">Besoin d'aide avec le jeu ? <a href="../contacto/">Écrivez au développeur</a>.</p>
+      <p class="contacto-atajo">Besoin d'aide avec le jeu ? <a href="../../es/contacto/">Écrivez au développeur</a>.</p>
     </section>
   </main>
 </div><script src="../../assets/idioma.js?v=2" defer></script><script src="../../assets/milesima-contador-descargas.js" data-locale="fr-FR" defer></script><script type="module" src="../../assets/milesima-resenas.js"></script>
