@@ -19,9 +19,12 @@ const submitButton = $('#guardar-resena');
 const deleteButton = $('#eliminar-resena');
 const signInLink = $('#enlace-iniciar-sesion');
 const createAccountLink = $('#enlace-crear-cuenta');
+const accountBase = document.documentElement.lang.toLowerCase().startsWith('es')
+  ? '../cuenta/'
+  : '../../es/cuenta/';
 [
-  [signInLink, '../cuenta/iniciar-sesion/'],
-  [createAccountLink, '../cuenta/registro/']
+  [signInLink, `${accountBase}iniciar-sesion/`],
+  [createAccountLink, `${accountBase}registro/`]
 ].forEach(([link, path]) => {
   if (!link) return;
   const destination = new URL(path, window.location.href);

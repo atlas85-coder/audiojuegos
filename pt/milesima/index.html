@@ -19,13 +19,13 @@
     <div class="marca"><img src="../../assets/logo.svg" alt="" width="48" height="48"><span>Atlas Software</span></div>
     <div class="selector-idioma"><label for="idioma">Idioma</label><select id="idioma" class="cambiar-idioma" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="pt" selected>Português</option><option value="fr">Français</option></select></div>
   </header>
-  <nav class="volver" aria-label="Idioma"><a href="../">Voltar para Audiojuegos</a></nav>
+  <nav class="volver" aria-label="Navegação"><a href="../">Voltar para Audiojuegos</a></nav>
   <main id="contenido"><p class="etiqueta">Em espanhol por enquanto · Windows e Android</p><h1>MILÉSIMA</h1><p class="entrada">Você está sozinho no meio da sala. As pistolas carregam das paredes, uma após outra, cada vez mais rápido, e cada bala vem para você. Não há onde se esconder: só os seus reflexos. Desvie no instante exato ou você cai. Doze capítulos, um desafio diário e um ranking onde cada milésimo de segundo conta.</p>
     <p>Atenção: o jogo em si está, por enquanto, só em espanhol. Esta página está em português para você conhecer e baixar o jogo, mas os menus e as vozes do jogo estão em espanhol por agora.</p>
     <section aria-labelledby="como-jugar"><h2 id="como-jugar">Como se joga?</h2><p>Escute de onde vem cada disparo e mova-se antes de a bala chegar. Cada desvio carrega o seu poder, e quando ele está cheio você pode ativar a câmera lenta: tudo se move com calma por alguns segundos enquanto você decide o próximo passo. Use quando a sala ficar impossível, porque ele se gasta e é preciso carregá-lo de novo desviando.</p>
       <details class="controles"><summary>Controles</summary><h3>No Windows</h3><ul><li>Seta para a esquerda ou A: passo para a esquerda para desviar.</li><li>Seta para a direita ou D: passo para a direita para desviar.</li><li>Seta para baixo ou S: agachar-se.</li><li>Seta para cima ou W: pular.</li><li>Duas setas ao mesmo tempo: nos cantos, mantenha as duas setas que afastam você daquele canto.</li><li>Manter a tecla: nas rajadas, mantenha a tecla ou as duas teclas do desvio.</li><li>Espaço: ativar a câmera lenta quando o poder estiver cheio.</li><li>Enter: contra-ataque, quando estiver desbloqueado.</li><li>Tab: ouvir sua porcentagem, seu combo e seu poder.</li><li>P ou Escape: pausar.</li><li>F1: ver os controles com o jogo pausado.</li></ul><h3>No Android</h3><ul><li>Deslizar um dedo: desviar para esse lado, incluindo o deslize diagonal para os cantos.</li><li>Toque com dois dedos: ativar a câmera lenta quando o poder estiver cheio.</li><li>Toque duplo com um dedo: contra-ataque, quando estiver desbloqueado.</li><li>Toque com três dedos: ouvir sua porcentagem, seu combo e seu poder.</li><li>Deslizar dois dedos para baixo: pausar.</li><li>Nos menus, deslizar para cima ou para baixo: mover-se entre as opções.</li><li>Nos menus, toque duplo: selecionar.</li><li>Nos menus, deslizar para a esquerda: voltar.</li><li>Manter um dedo por um segundo: ajuda.</li><li>Vibração: avisa de cada bala e do golpe quando uma acerta você.</li></ul><p>Recomenda-se jogar com fones estéreo.</p></details>
     </section>
-    <section aria-labelledby="descargar"><h2 id="descargar">Download</h2><p>Versão 1.0.1, disponível para Windows e Android. O jogo está, por enquanto, só em espanhol.</p>
+    <section aria-labelledby="descargar"><h2 id="descargar">Download</h2><p>Versão 1.0.1, disponível para Windows e Android. O jogo está, por enquanto, só em espanhol. Grátis.</p>
       <ul class="descargas">
         <li class="descarga"><h3>Milésima para Windows</h3><p>Versão 1.0.1. Arquivo ZIP, 4.7 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/milesima-v1.0.1/Milesima-Windows.zip">Baixar Milésima 1.0.1 para Windows</a><p class="contador-plataforma" id="contador-windows" hidden>Downloads totais no Windows: <strong id="contador-windows-numero"></strong></p></li>
         <li class="descarga"><h3>Milésima para Android</h3><p>Versão 1.0.1. Arquivo APK, 10.6 MB.</p><a class="boton" href="https://github.com/atlas85-coder/audiojuegos/releases/download/milesima-v1.0.1/Milesima-Android.apk">Baixar Milésima 1.0.1 para Android</a><p class="contador-plataforma" id="contador-android" hidden>Downloads totais no Android: <strong id="contador-android-numero"></strong></p><p class="review-cta"><a class="boton boton-secundario" href="#publicar-resena">Publicar uma avaliação</a></p></li>
@@ -43,8 +43,8 @@
       <section id="publicar-resena" class="resena-editor" aria-labelledby="titulo-publicar-resena">
         <h3 id="titulo-publicar-resena">Publicar uma avaliação</h3>
         <p>Seu nome de usuário e seu comentário serão públicos. Não inclua dados pessoais.</p>
-        <p id="mensaje-iniciar-sesion" hidden>Para publicar, <a id="enlace-iniciar-sesion" href="../cuenta/iniciar-sesion/">entre na sua conta</a> ou <a id="enlace-crear-cuenta" href="../cuenta/registro/">crie uma conta</a>.</p>
-        <p id="mensaje-completar-perfil" hidden>Para publicar, primeiro escolha seu nome de usuário público em <a href="../cuenta/perfil/">Minha conta</a>.</p>
+        <p id="mensaje-iniciar-sesion" hidden>Para publicar, <a id="enlace-iniciar-sesion" href="../../es/cuenta/iniciar-sesion/">entre na sua conta</a> ou <a id="enlace-crear-cuenta" href="../../es/cuenta/registro/">crie uma conta</a>.</p>
+        <p id="mensaje-completar-perfil" hidden>Para publicar, primeiro escolha seu nome de usuário público em <a href="../../es/cuenta/perfil/">Minha conta</a>.</p>
         <form id="form-resena" class="cuenta-form" novalidate hidden>
           <p id="error-resena" class="resenas-mensaje resenas-error" role="alert" tabindex="-1" hidden></p>
           <p id="estado-resena" class="resenas-mensaje" role="status" aria-live="polite" hidden></p>
@@ -64,7 +64,7 @@
           </div>
         </form>
       </section>
-      <p class="contacto-atajo">Precisa de ajuda com o jogo? <a href="../contacto/">Escreva para o desenvolvedor</a>.</p>
+      <p class="contacto-atajo">Precisa de ajuda com o jogo? <a href="../../es/contacto/">Escreva para o desenvolvedor</a>.</p>
     </section>
   </main>
 </div><script src="../../assets/idioma.js?v=2" defer></script><script src="../../assets/milesima-contador-descargas.js" data-locale="pt-BR" defer></script><script type="module" src="../../assets/milesima-resenas.js"></script>
