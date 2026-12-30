@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /audiojuegos/es/admin/
+Disallow: /audiojuegos/es/admin-contacto/
+Disallow: /audiojuegos/es/cuenta/
+
+Sitemap: https://atlas85-coder.github.io/audiojuegos/sitemap.xml

@@ -1,0 +1,29 @@
+# Audiojuegos · Atlas Software
+
+> Audiojuegos gratis de Atlas Software para Windows y Android. Son juegos accesibles que se juegan con el sonido y con lector de pantalla (NVDA en Windows, TalkBack en Android). Sitio en español, inglés, portugués y francés.
+
+## Qué es un audiojuego
+
+Un audiojuego (audio game en inglés) es un juego en el que el sonido se usa para jugar y saber qué está pasando. Puede tener imágenes o no y, al igual que los videojuegos, los hay de muchos géneros.
+
+## Juegos
+
+- [Cosechador de Héroes](https://atlas85-coder.github.io/audiojuegos/es/cosechador/): audiojuego de gestión de mazmorras. Atrae héroes con monstruos y tesoros, déjalos cargar botín y activa tus trampas. Gratis para Windows y Android, en español, inglés, portugués y francés.
+- [Milésima](https://atlas85-coder.github.io/audiojuegos/es/milesima/): audiojuego de reflejos. Escucha de dónde vienen las balas de goma y esquiva en el instante exacto; doce capítulos, reto diario y ranking. Gratis para Windows y Android, en español.
+- [Gran Reto](https://atlas85-coder.github.io/audiojuegos/es/gran-reto/): audiojuego de preguntas y respuestas con 300 preguntas, tres modos (Clásico, Contrarreloj y Supervivencia) y comodines. Gratis para Windows y Android, en español.
+
+## Páginas por idioma
+
+- [Español](https://atlas85-coder.github.io/audiojuegos/es/)
+- [English](https://atlas85-coder.github.io/audiojuegos/en/)
+- [Português](https://atlas85-coder.github.io/audiojuegos/pt/)
+- [Français](https://atlas85-coder.github.io/audiojuegos/fr/)
+- [Contacto](https://atlas85-coder.github.io/audiojuegos/es/contacto/)
+
+## Datos para citar
+
+- Nombre del sitio: Audiojuegos · Atlas Software
+- URL principal: https://atlas85-coder.github.io/audiojuegos/
+- Plataformas: Windows y Android
+- Precio: gratis
+- También en itch.io: https://atlas85.itch.io/
