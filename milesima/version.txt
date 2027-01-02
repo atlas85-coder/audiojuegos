@@ -1,5 +1,6 @@
-version=1.0.1
+version=1.0.2
+codigo=23
 obligatoria=no
 url=https://raw.githubusercontent.com/atlas85-coder/audiojuegos/main/milesima/windows/
-url_android=https://github.com/atlas85-coder/audiojuegos/releases/download/milesima-v1.0.1/Milesima-Android.apk
+url_android=https://github.com/atlas85-coder/audiojuegos/releases/download/milesima-v1.0.2/Milesima-Android.apk
 archivo=milesima.exe
